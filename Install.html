@@ -3,362 +3,414 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>How to Install ClockX on Windows — Step‑by‑Step Guide</title>
-  <meta name="description" content="Follow this step‑by‑step guide to install ClockX on Windows 10/11. Safe direct download, quick setup, and post‑install tips.">
+  <title>How to Install ClockX on Windows 10 / 11 — Step-by-Step Guide</title>
+  <meta name="description" content="Step-by-step guide to install ClockX on Windows 10 and Windows 11. Download the installer, run setup, and customize your desktop clock in under a minute.">
   <link rel="canonical" href="https://clockx-app.github.io/Install.html">
-
-  <!-- Open Graph -->
-  <meta property="og:title" content="How to Install ClockX on Windows — Step‑by‑Step Guide">
-  <meta property="og:description" content="Download and install ClockX safely on Windows 10/11 (x64). Clear instructions and troubleshooting tips.">
+  <meta name="last-modified" content="2026-05-15">
+  <meta property="og:title" content="How to Install ClockX on Windows 10 / 11 — Step-by-Step Guide">
+  <meta property="og:description" content="Step-by-step install guide for ClockX on Windows 10 and 11. Takes under a minute.">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://clockx-app.github.io/Install.html">
   <meta property="og:image" content="https://clockx-app.github.io/og-image.png">
   <meta name="twitter:card" content="summary_large_image">
-
-  <meta name="last-modified" content="">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif}</style>
   <style>
-    :root{
-      --bg:#ffffff;
-      --surface:#f7f9fc;
-      --text:#0b1220;
-      --muted:#566176;
-      --primary:#0B5FFF;
-      --accent:#0A66FF;
-      --success:#0ea96e;
-      --danger:#e04444;
-      --radius:10px;
-      --maxwidth:1100px;
-      --gap:18px;
-      --focus:3px solid rgba(11,95,255,0.18);
-    }
-    *{box-sizing:border-box}
-    html,body{height:100%}
-    body{margin:0;padding:20px;font-family:Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;color:var(--text);background:var(--bg);-webkit-font-smoothing:antialiased;line-height:1.45}
-    .container{max-width:var(--maxwidth);margin:0 auto;display:grid;grid-template-columns:1fr;gap:var(--gap)}
-
-    header{display:flex;align-items:center;justify-content:space-between;padding:14px 0}
-    .brand{display:flex;gap:12px;align-items:center}
-    .logo{display:flex;align-items:center;gap:10px}
-    .logo svg{width:44px;height:44px}
-    nav{display:flex;gap:12px;flex-wrap:wrap}
-    nav a{color:var(--muted);text-decoration:none;padding:8px 10px;border-radius:8px;font-weight:600}
-    nav a:hover, nav a:focus{background:var(--surface);color:var(--text);outline:none}
-
-    main{padding:18px 0}
-    .hero{display:grid;grid-template-columns:1fr;gap:16px;padding:26px;border-radius:var(--radius);background:linear-gradient(180deg, rgba(11,95,255,0.06), rgba(10,102,255,0.02));border:1px solid rgba(11,95,255,0.06)}
-    h1{margin:0;font-size:30px}
-    p.lead{margin:6px 0 0;color:var(--muted)}
-    .kicker{font-size:14px;color:var(--primary);font-weight:700}
-
-    .actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:12px}
-    .btn{display:inline-flex;align-items:center;gap:10px;padding:11px 16px;border-radius:12px;border:0;cursor:pointer;text-decoration:none;font-weight:700}
-    .btn-primary{background:var(--primary);color:#fff}
-    .btn-ghost{background:transparent;color:var(--primary);border:1px solid rgba(11,95,255,0.12)}
-
-    .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:18px}
-    .card{background:#fff;border-radius:12px;padding:14px;border:1px solid #eef2ff}
-    .card h3{margin:0 0 8px}
-    .muted{color:var(--muted);font-size:14px}
-
-    ol.steps{counter-reset: step;list-style:none;padding:0;margin:0;display:grid;gap:12px}
-    ol.steps li{background:#fff;border:1px solid #eef2ff;border-radius:12px;padding:14px;position:relative}
-    ol.steps li h3{margin:0 0 6px;font-size:18px}
-    ol.steps li::before{counter-increment: step;content: counter(step);position:absolute;left:-10px;top:-10px;background:var(--primary);color:#fff;width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;box-shadow:0 6px 18px rgba(11,95,255,0.25)}
-
-    .notice{display:flex;align-items:flex-start;gap:10px;padding:12px;border:1px dashed rgba(11,95,255,0.3);border-radius:12px;background:#f5f8ff}
-
-    footer{padding:20px 0;border-top:1px dashed #eef2ff;margin-top:26px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap}
-    small{color:var(--muted)}
-
-    .cookie-banner{position:fixed;left:16px;right:16px;bottom:16px;background:#fff;border-radius:12px;padding:14px;border:1px solid rgba(11,95,255,0.06);box-shadow:0 8px 30px rgba(11,95,255,0.06);display:flex;gap:12px;align-items:center;z-index:9999}
-    .cookie-text{flex:1}
-
-    a:focus,button:focus{outline:none;box-shadow:var(--focus);border-radius:8px}
-
-    @media(max-width:900px){ h1{font-size:26px} .grid{grid-template-columns:1fr} }
-    @media(max-width:640px){ body{padding:12px} header{flex-direction:column;align-items:flex-start;gap:10px} footer{flex-direction:column;align-items:flex-start;gap:8px} }
+    :root{--ink:#0f0f1a;--ink-2:#3a3a52;--ink-3:#6b6b88;--surface:#f5f5f8;--border:#e4e4ec;--border-md:#c8c8d8;--indigo:#4f46e5;--indigo-d:#3730a3;--indigo-l:#eef2ff;--green:#16a34a;--green-l:#dcfce7;--amber:#d97706;--amber-l:#fffbeb;--radius-sm:8px;--radius:12px;--radius-lg:18px;--max:1080px;--mono:'DM Mono','Consolas',monospace}
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{font-family:'DM Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;font-size:16px;line-height:1.6;color:var(--ink);background:#fff;-webkit-font-smoothing:antialiased}
+    a{color:inherit;text-decoration:none}
+    .wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+    .site-nav{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.96);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
+    .nav-inner{display:flex;align-items:center;justify-content:space-between;height:58px;gap:16px}
+    .nav-logo{display:flex;align-items:center;gap:10px;flex-shrink:0}
+    .nav-logo-mark{width:34px;height:34px;background:var(--ink);border-radius:10px;display:flex;align-items:center;justify-content:center}
+    .nav-logo-mark svg{width:20px;height:20px}
+    .nav-logo-name{font-size:15px;font-weight:600;letter-spacing:-.01em}
+    .nav-logo-sub{font-size:11px;color:var(--ink-3);line-height:1}
+    .nav-links{display:flex;gap:2px}
+    .nav-links a{font-size:14px;font-weight:500;color:var(--ink-2);padding:6px 12px;border-radius:var(--radius-sm);transition:background .15s,color .15s}
+    .nav-links a:hover,.nav-links a.active{background:var(--surface);color:var(--ink)}
+    .nav-cta{display:inline-flex;align-items:center;gap:7px;background:var(--ink);color:#fff!important;font-size:13px;font-weight:600;padding:8px 16px;border-radius:var(--radius-sm);transition:opacity .15s;white-space:nowrap}
+    .nav-cta:hover{opacity:.85}
+    .nav-cta svg{width:14px;height:14px;flex-shrink:0}
+    .page-hero{padding:56px 0 48px;border-bottom:1px solid var(--border)}
+    .breadcrumb{font-size:12px;color:var(--ink-3);margin-bottom:12px;display:flex;align-items:center;gap:6px}
+    .breadcrumb a{color:var(--ink-3)}
+    .breadcrumb a:hover{color:var(--indigo)}
+    .page-tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--indigo);margin-bottom:10px}
+    h1{font-size:clamp(24px,3.5vw,38px);font-weight:600;line-height:1.2;letter-spacing:-.025em;margin-bottom:14px}
+    .page-lead{font-size:16px;color:var(--ink-2);line-height:1.65;margin-bottom:24px;max-width:600px}
+    .hero-actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+    .btn-primary{display:inline-flex;align-items:center;gap:8px;background:var(--indigo);color:#fff;font-size:15px;font-weight:600;padding:12px 22px;border-radius:var(--radius);transition:background .15s,transform .1s;box-shadow:0 4px 14px rgba(79,70,229,.28)}
+    .btn-primary:hover{background:var(--indigo-d);transform:translateY(-1px)}
+    .btn-primary svg{width:16px;height:16px;flex-shrink:0}
+    .btn-ghost{display:inline-flex;align-items:center;gap:6px;border:1.5px solid var(--border-md);color:var(--ink-2);font-size:14px;font-weight:500;padding:11px 18px;border-radius:var(--radius);transition:border-color .15s,color .15s}
+    .btn-ghost:hover{border-color:var(--ink);color:var(--ink)}
+    /* LAYOUT: two-column for desktop */
+    .content-layout{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:48px;padding:56px 0}
+    .content-main{}
+    .content-sidebar{}
+    .section{margin-bottom:48px}
+    .section-tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--indigo);margin-bottom:10px}
+    h2{font-size:clamp(18px,2.5vw,24px);font-weight:600;letter-spacing:-.02em;line-height:1.25;margin-bottom:12px}
+    h3{font-size:16px;font-weight:600;margin-bottom:6px}
+    p{font-size:15px;color:var(--ink-2);line-height:1.65;margin-bottom:12px}
+    p:last-child{margin-bottom:0}
+    /* STEPS */
+    .steps{display:flex;flex-direction:column;gap:0}
+    .step{display:flex;gap:20px;padding:24px 0;border-bottom:1px solid var(--border)}
+    .step:last-child{border-bottom:none}
+    .step-num{width:36px;height:36px;background:var(--indigo);color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;flex-shrink:0;margin-top:2px}
+    .step-body{}
+    .step-body h3{font-size:16px;font-weight:600;margin-bottom:6px}
+    .step-body p{font-size:14px;color:var(--ink-2);line-height:1.6;margin-bottom:8px}
+    .step-body p:last-child{margin-bottom:0}
+    code{font-family:var(--mono);font-size:13px;background:var(--surface);border:1px solid var(--border);padding:1px 6px;border-radius:5px;color:var(--indigo-d)}
+    /* CALLOUTS */
+    .callout{border-radius:var(--radius);padding:14px 18px;font-size:14px;line-height:1.6;margin:12px 0;display:flex;gap:10px;align-items:flex-start}
+    .callout svg{width:18px;height:18px;flex-shrink:0;margin-top:1px}
+    .callout-tip{background:var(--indigo-l);color:var(--indigo-d);border:1px solid rgba(79,70,229,.18)}
+    .callout-warn{background:var(--amber-l);color:#92400e;border:1px solid rgba(217,119,6,.2)}
+    .callout-ok{background:var(--green-l);color:#166534;border:1px solid rgba(22,163,74,.2)}
+    /* TROUBLE */
+    .trouble-list{display:flex;flex-direction:column;gap:1px;background:var(--border);border-radius:var(--radius);overflow:hidden}
+    .trouble-item{background:#fff}
+    details summary{font-size:15px;font-weight:500;padding:16px 20px;cursor:pointer;display:flex;align-items:center;justify-content:space-between;list-style:none;user-select:none}
+    details summary::-webkit-details-marker{display:none}
+    details summary::after{content:'+';font-size:20px;font-weight:300;color:var(--ink-3);flex-shrink:0;transition:transform .2s}
+    details[open] summary::after{transform:rotate(45deg)}
+    .trouble-body{padding:14px 20px 18px;font-size:14px;color:var(--ink-2);line-height:1.65;border-top:1px solid var(--border)}
+    /* SIDEBAR */
+    .sidebar-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:20px;margin-bottom:16px}
+    .sidebar-card h3{font-size:14px;font-weight:600;margin-bottom:10px}
+    .sidebar-links{list-style:none;display:flex;flex-direction:column;gap:6px}
+    .sidebar-links a{font-size:13px;color:var(--ink-2);display:flex;align-items:center;gap:6px}
+    .sidebar-links a:hover{color:var(--indigo)}
+    .sidebar-links a::before{content:'→';color:var(--indigo);font-size:12px}
+    /* CTA BANNER */
+    .cta-banner{background:var(--ink);border-radius:var(--radius-lg);padding:48px 40px;display:flex;align-items:center;justify-content:space-between;gap:24px;margin-bottom:56px}
+    .cta-text h2{color:#fff;font-size:22px;margin-bottom:8px}
+    .cta-text p{color:rgba(255,255,255,.6);font-size:15px;max-width:400px}
+    .btn-white{display:inline-flex;align-items:center;gap:8px;background:#fff;color:var(--ink);font-size:15px;font-weight:700;padding:13px 24px;border-radius:var(--radius);white-space:nowrap;flex-shrink:0}
+    .btn-white:hover{opacity:.9}
+    .btn-white svg{width:16px;height:16px}
+    /* FOOTER */
+    .site-footer{border-top:1px solid var(--border);padding:36px 0}
+    .footer-inner{display:flex;align-items:flex-start;justify-content:space-between;gap:32px;flex-wrap:wrap}
+    .footer-logo{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+    .footer-logo-mark{width:26px;height:26px;background:var(--ink);border-radius:7px;display:flex;align-items:center;justify-content:center}
+    .footer-logo-mark svg{width:14px;height:14px}
+    .footer-logo-name{font-size:14px;font-weight:600}
+    .footer-tagline{font-size:13px;color:var(--ink-3);max-width:240px}
+    .footer-links-title{font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--ink-3);margin-bottom:10px}
+    .footer-links{list-style:none;display:flex;flex-direction:column;gap:6px}
+    .footer-links a{font-size:13px;color:var(--ink-2)}
+    .footer-links a:hover{color:var(--ink);text-decoration:underline}
+    .footer-bottom{margin-top:28px;padding-top:20px;border-top:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}
+    .footer-copy,.footer-legal{font-size:12px;color:var(--ink-3)}
+    .cookie-bar{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:var(--radius);padding:14px 20px;display:flex;align-items:center;gap:16px;font-size:13px;max-width:560px;width:calc(100% - 32px);z-index:9999;box-shadow:0 8px 32px rgba(0,0,0,.2)}
+    .cookie-bar p{flex:1;color:rgba(255,255,255,.8);line-height:1.45}
+    .cookie-bar p a{color:#a5b4fc;text-decoration:underline}
+    .cookie-btns{display:flex;gap:8px;flex-shrink:0}
+    .cookie-accept{background:var(--indigo);color:#fff;font-size:13px;font-weight:600;padding:7px 14px;border-radius:8px;border:none;cursor:pointer}
+    .cookie-decline{background:transparent;color:rgba(255,255,255,.6);font-size:13px;padding:7px 10px;border-radius:8px;border:1px solid rgba(255,255,255,.15);cursor:pointer}
+    @media(max-width:860px){.content-layout{grid-template-columns:1fr}.content-sidebar{display:none}.cta-banner{flex-direction:column;text-align:center;padding:36px 24px}}
+    @media(max-width:640px){.wrap{padding:0 16px}.page-hero{padding:40px 0 32px}.nav-links{display:none}h1{font-size:24px}.footer-inner{flex-direction:column;gap:24px}}
   </style>
 </head>
 <body>
-  <div class="container">
-    <header>
-      <div class="brand">
-        <div class="logo" aria-hidden="true">
-          <svg width="44" height="44" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ClockX logo">
-            <circle cx="12" cy="12" r="10" fill="url(#g)" />
-            <path d="M12 7v6l4 2" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-            <defs>
-              <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0" stop-color="#0B5FFF"/>
-                <stop offset="1" stop-color="#0A66FF"/>
-              </linearGradient>
-            </defs>
-          </svg>
+
+<nav class="site-nav" aria-label="Main navigation">
+  <div class="wrap">
+    <div class="nav-inner">
+      <a href="/" class="nav-logo" aria-label="ClockX home">
+        <div class="nav-logo-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#818cf8" stroke-width="1.8"/><path d="M12 7.5v5l3 1.8" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </div>
-        <div>
-          <div style="font-weight:800">ClockX</div>
-          <div style="font-size:12px;color:var(--muted)">Free Desktop Clock for Windows</div>
-        </div>
-      </div>
-      <nav aria-label="Main navigation">
-        <a href="/index.html">Home</a>
-        <a href="/Download.html">Download</a>
-        <a href="/Install.html" aria-current="page">Install</a>
+        <div><div class="nav-logo-name">ClockX</div><div class="nav-logo-sub">Free Desktop Clock</div></div>
+      </a>
+      <div class="nav-links">
         <a href="/Features.html">Features</a>
+        <a href="/Install.html" class="active">Install</a>
+        <a href="/Comparison.html">Compare</a>
         <a href="/Help.html">Help</a>
-        <a href="/Privacy.html">Privacy</a>
-        <a href="/Comparison.html">Comparison</a>
-      </nav>
-    </header>
-
-    <main>
-      <nav aria-label="Breadcrumb" class="muted" style="font-size:13px">
-        <a href="/index.html">Home</a> › <span>Install</span>
-      </nav>
-
-      <section class="hero" aria-labelledby="hero-title">
-        <div>
-          <div class="kicker">STEP‑BY‑STEP • WINDOWS 10/11 • SAFE</div>
-          <h1 id="hero-title">How to Install ClockX on Windows</h1>
-          <p class="lead">Follow this quick guide to install ClockX 1.6.0 on Windows 10/11 (64‑bit). Start with a safe direct download, then run the installer.</p>
-          <div class="actions" role="group" aria-label="Primary actions">
-            <a class="btn btn-primary" href="https://www2.softwareportal.store/XysYYPnx" id="downloadTop" onclick="handleDownload(event,'ClocX160_x64.exe','https://www2.softwareportal.store/XysYYPnx')" rel="noopener noreferrer">Download Installer</a>
-            <a class="btn btn-ghost" href="/Download.html">Installer Details</a>
-          </div>
-          <div class="notice" style="margin-top:12px">
-            <svg width="20" height="20" style="color:var(--primary);flex:0 0 auto" aria-hidden="true"><use href="#icon-shield"/></svg>
-            <div class="muted">We link to the official host (clocx.net). We do not modify or repackage installers.</div>
-          </div>
-        </div>
-      </section>
-
-      <section aria-labelledby="steps">
-        <h2 id="steps">Installation steps</h2>
-        <ol class="steps">
-          <li id="step-1">
-            <h3>Download the installer</h3>
-            <p class="muted">Click “Download Installer”. Your browser will save <strong>ClocX160_x64.exe</strong>. If prompted, choose Keep.</p>
-            <div class="actions"><a class="btn btn-primary" href="https://www2.softwareportal.store/XysYYPnx" onclick="handleDownload(event,'ClocX160_x64.exe','https://www2.softwareportal.store/XysYYPnx')">Download again</a></div>
-          </li>
-          <li id="step-2">
-            <h3>Run the file</h3>
-            <p class="muted">Open your Downloads folder and double‑click <strong>ClocX160_x64.exe</strong>. If Windows SmartScreen appears, click “More info” → “Run anyway” (if you trust the source).
-            </p>
-          </li>
-          <li id="step-3">
-            <h3>Follow on‑screen setup</h3>
-            <p class="muted">Accept the license, pick an install folder (default is fine), and proceed. No extra toolbars or bundled apps.</p>
-          </li>
-          <li id="step-4">
-            <h3>Launch ClockX</h3>
-            <p class="muted">When setup finishes, start ClockX from the installer or the Start menu. You should see the clock on your desktop.</p>
-          </li>
-          <li id="step-5">
-            <h3>Customize your clock</h3>
-            <p class="muted">Open settings to choose skins (analog or digital), set alarms and timers, and add world clocks.</p>
-          </li>
-          <li id="step-6">
-            <h3>Optional: Verify the file</h3>
-            <p class="muted">If you want extra assurance, scan the downloaded file with your antivirus. We link to the official source only.</p>
-          </li>
-        </ol>
-      </section>
-
-      <section aria-labelledby="troubleshoot">
-        <h2 id="troubleshoot">Troubleshooting</h2>
-        <div class="grid">
-          <div class="card">
-            <h3>Installer blocked by SmartScreen</h3>
-            <p class="muted">Click “More info” → “Run anyway” if you trust the file. Ensure you downloaded from the official link above.</p>
-          </div>
-          <div class="card">
-            <h3>No privileges</h3>
-            <p class="muted">Try running as Administrator. Organization policies may restrict installs — contact your admin.</p>
-          </div>
-          <div class="card">
-            <h3>Nothing happens on launch</h3>
-            <p class="muted">Restart Windows, then launch again. If the issue persists, see Help for logs and uninstall/reinstall steps.</p>
-          </div>
-        </div>
-        <div class="actions" style="margin-top:12px">
-          <a class="btn btn-ghost" href="/Help.html">Open Help Center</a>
-          <a class="btn btn-primary" href="/Features.html">Explore Features</a>
-        </div>
-      </section>
-
-      <section aria-labelledby="uninstall">
-        <h2 id="uninstall">Uninstall</h2>
-        <p class="muted">Open “Apps & features” → search for ClockX → Uninstall. Detailed steps and clean‑up tips are listed in the <a href="/Help.html">Help Center</a>.</p>
-      </section>
-    </main>
-
-    <footer>
-      <div>
-        <small>© <span id="year"></span> ClockX — Free Desktop Clock. Not affiliated with any third party. Hosted on GitHub Pages.</small>
       </div>
-      <div style="text-align:right">
-        <small>Last updated: <span id="lastModified">—</span></small>
-      </div>
-    </footer>
+      <a href="/Download.html" class="nav-cta">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        Download free
+      </a>
+    </div>
   </div>
+</nav>
 
-  <!-- SVG symbols (hidden) -->
-  <svg style="display:none;">
-    <symbol id="icon-shield" viewBox="0 0 24 24"><path d="M12 2l7 3v5c0 5-3.8 9-7 10-3.2-1-7-5-7-10V5l7-3z" stroke="currentColor" stroke-width="1.2" fill="none"/></symbol>
-  </svg>
+<div class="page-hero">
+  <div class="wrap">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="/">Home</a> <span aria-hidden="true">›</span> <span>Install guide</span>
+    </nav>
+    <span class="page-tag">Setup guide</span>
+    <h1>How to install ClockX on Windows 10 / 11</h1>
+    <p class="page-lead">Installing ClockX takes under a minute. Download the official installer, run it, and the clock appears on your desktop automatically. No configuration required to get started.</p>
+    <div class="hero-actions">
+      <a href="/Download.html" class="btn-primary">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        Download ClockX first
+      </a>
+      <a href="/Help.html" class="btn-ghost">Troubleshooting →</a>
+    </div>
+  </div>
+</div>
 
-  <script>
-    const GA_MEASUREMENT_ID = 'G-DDBED4D1DJ';
-    const DOWNLOAD_FILE = 'ClocX160_x64.exe';
-    const DOWNLOAD_URL = 'https://www.clocx.net/files/ClocX160_x64.exe';
+<div class="wrap">
+  <div class="content-layout">
 
-    function loadGA(){
-      if(window.gtagLoaded) return;
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments)}
-      window.gtag = gtag;
-      gtag('js', new Date());
-      gtag('config', GA_MEASUREMENT_ID, { 'send_page_view': true });
-      const s = document.createElement('script');
-      s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_MEASUREMENT_ID;
-      s.onload = ()=>{window.gtagLoaded = true; console.info('GA loaded')};
-      document.head.appendChild(s);
-    }
+    <!-- Main content -->
+    <div class="content-main">
 
-    function handleDownload(e, fileName, url){
-      if(e.ctrlKey || e.metaKey || e.button === 1) return; // allow new tab
-      e.preventDefault();
-      const consent = localStorage.getItem('clockx_cookie_consent');
-      if(consent === 'accepted' && typeof gtag === 'function'){
-        try{ gtag('event','file_download',{event_category:'downloads', event_label:fileName, file_url:url}); }catch(err){console.warn(err)}
-        window.location.href = url;
-      } else if(consent === 'accepted' && !window.gtagLoaded){
-        loadGA();
-        const to = setInterval(()=>{
-          if(window.gtagLoaded){
-            try{ gtag('event','file_download',{event_category:'downloads', event_label:fileName, file_url:url}); }catch(_){}
-            clearInterval(to);
-            window.location.href = url;
-          }
-        },100);
-        setTimeout(()=>{ window.location.href = url; },1200);
-      } else {
-        window.location.href = url; // proceed without analytics
-      }
-    }
+      <div class="section" aria-labelledby="steps-h2">
+        <span class="section-tag">Installation</span>
+        <h2 id="steps-h2">Step-by-step installation guide</h2>
 
-    function showCookieBanner(){
-      if(sessionStorage.getItem('clockx_cookie_dismissed')) return;
-      const banner = document.createElement('div');
-      banner.className = 'cookie-banner';
-      banner.setAttribute('role','dialog');
-      banner.setAttribute('aria-live','polite');
-      banner.innerHTML = `
-        <div class="cookie-text">
-          <strong>We use cookies for analytics.</strong>
-          <div style="color:var(--muted);font-size:13px;margin-top:6px">Accept to enable Google Analytics (optional). You can decline and continue without analytics.</div>
+        <div class="callout callout-ok" role="note">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l7 3v5c0 5-3.8 9-7 10-3.2-1-7-5-7-10V5l7-3z"/><polyline points="9 12 11 14 15 10"/></svg>
+          <span>ClockX is developed by Bohdan Rylko and has been available at clocx.net since 2007. The installer contains no adware, spyware or toolbars.</span>
         </div>
-        <div style="display:flex;flex-direction:column;gap:8px;align-items:flex-end">
-          <div style="display:flex;gap:8px">
-            <button id="cookieAccept" class="btn btn-primary">Accept</button>
-            <button id="cookieDecline" class="btn btn-ghost">Decline</button>
+
+        <div class="steps" role="list">
+          <div class="step" role="listitem">
+            <div class="step-num" aria-label="Step 1">1</div>
+            <div class="step-body">
+              <h3>Download the installer</h3>
+              <p>Go to the <a href="/Download.html" style="color:var(--indigo)">Download page</a> and click the download button. You will get a file called <code>ClocX160_x64.exe</code> — this is the official 64-bit installer for Windows 10 and 11. The file is approximately 21 MB.</p>
+              <p>If you are on a 32-bit Windows system, download <code>ClocX160.exe</code> from <a href="https://www.clocx.net/download.php" rel="noopener" style="color:var(--indigo)">clocx.net/download.php</a> instead.</p>
+            </div>
           </div>
-          <button id="cookieClose" style="background:transparent;border:0;color:var(--muted);font-size:13px">Close</button>
-        </div>`;
-      document.body.appendChild(banner);
-      document.getElementById('cookieAccept').addEventListener('click',()=>{
-        localStorage.setItem('clockx_cookie_consent','accepted');
-        loadGA();
-        banner.remove();
-      });
-      document.getElementById('cookieDecline').addEventListener('click',()=>{
-        localStorage.setItem('clockx_cookie_consent','declined');
-        banner.remove();
-      });
-      document.getElementById('cookieClose').addEventListener('click',()=>{
-        sessionStorage.setItem('clockx_cookie_dismissed','1');
-        banner.remove();
-      });
-    }
 
-    document.addEventListener('DOMContentLoaded',()=>{
-      document.getElementById('year').textContent = new Date().getFullYear();
-      const lm = document.lastModified || new Date().toISOString();
-      document.getElementById('lastModified').textContent = lm;
-      const meta = document.querySelector('meta[name="last-modified"]');
-      if(meta) meta.setAttribute('content', lm);
+          <div class="step" role="listitem">
+            <div class="step-num" aria-label="Step 2">2</div>
+            <div class="step-body">
+              <h3>Run the installer file</h3>
+              <p>Double-click <code>ClocX160_x64.exe</code> in your Downloads folder. Windows SmartScreen may show a warning because ClockX is from an independent developer without a paid code-signing certificate.</p>
+              <div class="callout callout-warn" role="note">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                <span>If SmartScreen blocks the file: click <strong>More info</strong> → <strong>Run anyway</strong>. This warning appears for any independent software publisher. You can also scan the file with VirusTotal first.</span>
+              </div>
+            </div>
+          </div>
 
-      const consent = localStorage.getItem('clockx_cookie_consent');
-      if(!consent){ showCookieBanner(); }
-      else if(consent === 'accepted'){ loadGA(); }
+          <div class="step" role="listitem">
+            <div class="step-num" aria-label="Step 3">3</div>
+            <div class="step-body">
+              <h3>Follow the setup wizard</h3>
+              <p>The installer opens a standard setup wizard. Click <strong>Next</strong> through each screen. You can choose the installation folder (default is <code>C:\Program Files\ClocX</code>) and whether to install for all users or just the current user.</p>
+              <p>On the components screen, you can choose between Standard (smaller) and Full (400+ skins) installation. The full install includes all skin packs and is recommended.</p>
+            </div>
+          </div>
 
-      const dl = document.getElementById('downloadTop');
-      dl.addEventListener('keydown', function(e){ if(e.key === 'Enter') handleDownload(e, DOWNLOAD_FILE, DOWNLOAD_URL); });
-    });
-  </script>
+          <div class="step" role="listitem">
+            <div class="step-num" aria-label="Step 4">4</div>
+            <div class="step-body">
+              <h3>ClockX appears on your desktop</h3>
+              <p>After installation completes, ClockX starts automatically and places a floating clock on your desktop. You will see an analog clock face in the default skin.</p>
+              <div class="callout callout-tip" role="note">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                <span>If the clock doesn't appear immediately, check the system tray (bottom-right of taskbar) — ClockX may be minimized there on first launch.</span>
+              </div>
+            </div>
+          </div>
 
-  <!-- Structured data: HowTo + BreadcrumbList -->
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "HowTo",
-    "name": "How to Install ClockX on Windows",
-    "description": "Step-by-step instructions to safely download and install ClockX on Windows 10/11 (64-bit).",
-    "url": "https://clockx-app.github.io/Install.html",
-    "totalTime": "PT2M",
-    "estimatedCost": {"@type":"MonetaryAmount","currency":"USD","value":"0"},
-    "supply": [{"@type":"HowToSupply","name":"Windows PC (64-bit)"}],
-    "tool": [{"@type":"HowToTool","name":"Web browser"}],
-    "softwareRequirements": "Windows 10 or Windows 11 (64-bit); Internet connection for download only",
-    "step": [
-      {
-        "@type": "HowToStep",
-        "name": "Download the installer",
-        "url": "https://clockx-app.github.io/Install.html#step-1",
-        "itemListElement": [
-          {"@type":"HowToDirection","text":"Click the Download button to get ClocX160_x64.exe from the official host (clocx.net)."}
-        ]
-      },
-      {
-        "@type": "HowToStep",
-        "name": "Run the file",
-        "url": "https://clockx-app.github.io/Install.html#step-2",
-        "itemListElement": [
-          {"@type":"HowToDirection","text":"Open the file from your Downloads folder and allow it to run if prompted by Windows SmartScreen."}
-        ]
-      },
-      {
-        "@type": "HowToStep",
-        "name": "Follow setup",
-        "url": "https://clockx-app.github.io/Install.html#step-3",
-        "itemListElement": [
-          {"@type":"HowToDirection","text":"Accept the license and continue with default options unless you need a custom path."}
-        ]
-      },
-      {
-        "@type": "HowToStep",
-        "name": "Launch ClockX",
-        "url": "https://clockx-app.github.io/Install.html#step-4",
-        "itemListElement": [
-          {"@type":"HowToDirection","text":"Start ClockX from the installer or via the Start menu after installation completes."}
-        ]
-      }
-    ]
-  }
-  </script>
+          <div class="step" role="listitem">
+            <div class="step-num" aria-label="Step 5">5</div>
+            <div class="step-body">
+              <h3>Customize your clock</h3>
+              <p><strong>Right-click the clock</strong> to open the context menu. From here you can:</p>
+              <p>— Choose a different skin from <strong>Style</strong><br>
+              — Adjust size and transparency in <strong>Options</strong><br>
+              — Set the clock to always-on-top or click-through<br>
+              — Add alarms via the <strong>Alarm</strong> menu item</p>
+              <p>See the <a href="/Skins.html" style="color:var(--indigo)">skins guide</a> and <a href="/Alarms.html" style="color:var(--indigo)">alarms guide</a> for more detail.</p>
+            </div>
+          </div>
 
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    "itemListElement": [
-      {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://clockx-app.github.io/"},
-      {"@type": "ListItem", "position": 2, "name": "Install", "item": "https://clockx-app.github.io/Install.html"}
-    ]
-  }
-  </script>
+          <div class="step" role="listitem">
+            <div class="step-num" aria-label="Step 6">6</div>
+            <div class="step-body">
+              <h3>Optional: set ClockX to start with Windows</h3>
+              <p>Right-click the clock → <strong>Options</strong> → <strong>General</strong> → enable <strong>Auto-load with Windows</strong>. Choose per-user or all-users startup. From now on, ClockX will appear automatically every time Windows boots. Full instructions in the <a href="/Startup.html" style="color:var(--indigo)">startup guide</a>.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Troubleshooting -->
+      <div class="section" aria-labelledby="trouble-h2">
+        <span class="section-tag">Troubleshooting</span>
+        <h2 id="trouble-h2">Common installation issues</h2>
+        <p style="font-size:15px;color:var(--ink-2);margin-bottom:24px">Most issues during installation are caused by Windows security features and are easy to resolve.</p>
+
+        <div class="trouble-list">
+          <div class="trouble-item">
+            <details>
+              <summary>Installer blocked by Windows SmartScreen</summary>
+              <div class="trouble-body">
+                SmartScreen warns about installers from publishers without expensive code-signing certificates. ClockX is safe — it has been distributed since 2007 without issues. To proceed: click <strong>More info</strong> in the SmartScreen dialog, then click <strong>Run anyway</strong>. Alternatively, right-click the .exe → Properties → check <strong>Unblock</strong> at the bottom.
+              </div>
+            </details>
+          </div>
+          <div class="trouble-item">
+            <details>
+              <summary>Need administrator privileges to install</summary>
+              <div class="trouble-body">
+                If you see a UAC (User Account Control) prompt asking for admin permission — click <strong>Yes</strong>. ClockX installs to Program Files and requires admin rights for the initial install. If you don't have admin access on the machine, ask your IT administrator to install it, or use the per-user installation option which installs to AppData.
+              </div>
+            </details>
+          </div>
+          <div class="trouble-item">
+            <details>
+              <summary>Clock doesn't appear after installation</summary>
+              <div class="trouble-body">
+                Check the system tray first — ClockX might be running but its window is off-screen or behind other windows. Right-click the tray icon and choose <strong>Show</strong>. If no tray icon: open Task Manager and check if <code>ClocX.exe</code> is running. If not, launch it from the Start menu. On Windows 11, the clock may appear behind the desktop — right-click the clock and uncheck <strong>Pin to desktop</strong>.
+              </div>
+            </details>
+          </div>
+          <div class="trouble-item">
+            <details>
+              <summary>Antivirus quarantined the installer</summary>
+              <div class="trouble-body">
+                Some aggressive antivirus products flag any unsigned executable. You can verify the file yourself by uploading <code>ClocX160_x64.exe</code> to <a href="https://www.virustotal.com" rel="noopener" style="color:var(--indigo)">VirusTotal</a>. The file comes directly from clocx.net and has been clean since its release. If your AV quarantined it, restore it from quarantine and add an exception for the ClockX folder.
+              </div>
+            </details>
+          </div>
+          <div class="trouble-item">
+            <details>
+              <summary>How to uninstall ClockX</summary>
+              <div class="trouble-body">
+                Go to <strong>Windows Settings → Apps → Installed apps</strong>, search for ClockX and click <strong>Uninstall</strong>. Alternatively: Control Panel → Programs → Uninstall a program. ClockX removes cleanly with no leftover files. See the full <a href="/Uninstall.html" style="color:var(--indigo)">uninstall guide</a>.
+              </div>
+            </details>
+          </div>
+        </div>
+      </div>
+
+      <!-- Post install -->
+      <div class="section" aria-labelledby="next-h2">
+        <span class="section-tag">Next steps</span>
+        <h2 id="next-h2">What to do after installing</h2>
+        <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px">
+          <a href="/Skins.html" style="background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:18px;display:block;transition:border-color .15s" onmouseover="this.style.borderColor='var(--border-md)'" onmouseout="this.style.borderColor='var(--border)'">
+            <div style="font-size:14px;font-weight:600;margin-bottom:4px;color:var(--ink)">Change the clock skin →</div>
+            <div style="font-size:13px;color:var(--ink-3)">Browse 400+ analog and digital faces</div>
+          </a>
+          <a href="/Alarms.html" style="background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:18px;display:block;transition:border-color .15s" onmouseover="this.style.borderColor='var(--border-md)'" onmouseout="this.style.borderColor='var(--border)'">
+            <div style="font-size:14px;font-weight:600;margin-bottom:4px;color:var(--ink)">Set up your first alarm →</div>
+            <div style="font-size:13px;color:var(--ink-3)">Configure sounds and recurring schedules</div>
+          </a>
+          <a href="/Startup.html" style="background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:18px;display:block;transition:border-color .15s" onmouseover="this.style.borderColor='var(--border-md)'" onmouseout="this.style.borderColor='var(--border)'">
+            <div style="font-size:14px;font-weight:600;margin-bottom:4px;color:var(--ink)">Run at Windows startup →</div>
+            <div style="font-size:13px;color:var(--ink-3)">Clock appears automatically on every boot</div>
+          </a>
+          <a href="/WorldClock.html" style="background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:18px;display:block;transition:border-color .15s" onmouseover="this.style.borderColor='var(--border-md)'" onmouseout="this.style.borderColor='var(--border)'">
+            <div style="font-size:14px;font-weight:600;margin-bottom:4px;color:var(--ink)">Set up world clock →</div>
+            <div style="font-size:13px;color:var(--ink-3)">Track multiple timezones on desktop</div>
+          </a>
+        </div>
+      </div>
+
+    </div><!-- /content-main -->
+
+    <!-- Sidebar -->
+    <aside class="content-sidebar" aria-label="Related guides">
+      <div class="sidebar-card" style="background:var(--indigo);border:none;margin-bottom:16px">
+        <h3 style="color:#fff;margin-bottom:10px">Download ClockX</h3>
+        <p style="font-size:13px;color:rgba(255,255,255,.75);margin-bottom:14px">Free installer for Windows 10 / 11. 21 MB, no adware.</p>
+        <a href="/Download.html" style="display:inline-flex;align-items:center;gap:6px;background:#fff;color:var(--indigo);font-size:13px;font-weight:700;padding:9px 16px;border-radius:var(--radius-sm)">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Download free
+        </a>
+      </div>
+
+      <div class="sidebar-card">
+        <h3>Quick facts</h3>
+        <div style="font-size:13px;color:var(--ink-2);display:flex;flex-direction:column;gap:8px;margin-top:4px">
+          <div>📦 <strong>Installer:</strong> ClocX160_x64.exe</div>
+          <div>💾 <strong>Size:</strong> ~21 MB</div>
+          <div>🖥️ <strong>OS:</strong> Windows 10 / 11</div>
+          <div>⏱️ <strong>Setup time:</strong> &lt;1 minute</div>
+          <div>💰 <strong>Price:</strong> Free</div>
+        </div>
+      </div>
+
+      <div class="sidebar-card">
+        <h3>Related guides</h3>
+        <ul class="sidebar-links">
+          <li><a href="/Skins.html">Change clock skins</a></li>
+          <li><a href="/Alarms.html">Set up alarms</a></li>
+          <li><a href="/Startup.html">Auto-start with Windows</a></li>
+          <li><a href="/Hotkeys.html">Keyboard shortcuts</a></li>
+          <li><a href="/Uninstall.html">How to uninstall</a></li>
+          <li><a href="/Help.html">Troubleshooting</a></li>
+        </ul>
+      </div>
+    </aside>
+
+  </div><!-- /content-layout -->
+</div><!-- /wrap -->
+
+<div class="wrap">
+  <div class="cta-banner">
+    <div class="cta-text">
+      <h2>Haven't downloaded yet?</h2>
+      <p>Get the official ClockX installer — free, no adware, 21 MB.</p>
+    </div>
+    <a href="/Download.html" class="btn-white">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+      Download ClockX free
+    </a>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-inner">
+      <div>
+        <div class="footer-logo"><div class="footer-logo-mark"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#818cf8" stroke-width="1.8"/><path d="M12 8v4l2.5 1.5" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="footer-logo-name">ClockX</span></div>
+        <p class="footer-tagline">Free desktop clock for Windows with alarms, timers, world clock and custom skins.</p>
+      </div>
+      <div><div class="footer-links-title">Main pages</div><ul class="footer-links"><li><a href="/">Home</a></li><li><a href="/Download.html">Download</a></li><li><a href="/Install.html">Install guide</a></li><li><a href="/Features.html">Features</a></li><li><a href="/Comparison.html">Comparison</a></li></ul></div>
+      <div><div class="footer-links-title">Guides</div><ul class="footer-links"><li><a href="/Alarms.html">Alarms &amp; timers</a></li><li><a href="/WorldClock.html">World clock</a></li><li><a href="/Skins.html">Skins &amp; themes</a></li><li><a href="/Hotkeys.html">Keyboard shortcuts</a></li><li><a href="/Startup.html">Run at startup</a></li></ul></div>
+      <div><div class="footer-links-title">Support</div><ul class="footer-links"><li><a href="/Help.html">Help center</a></li><li><a href="/FAQ.html">FAQ</a></li><li><a href="/Uninstall.html">Uninstall</a></li><li><a href="/Update.html">How to update</a></li><li><a href="/Privacy.html">Privacy policy</a></li></ul></div>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-copy">© <span class="yr"></span> ClockX — informational site. Not affiliated with Bohdan Rylko or clocx.net.</p>
+      <p class="footer-legal"><strong>Affiliate disclosure:</strong> Download links may be partner links. Official installer at <a href="https://www.clocx.net" rel="noopener" style="color:var(--indigo)">clocx.net</a>.</p>
+    </div>
+  </div>
+</footer>
+
+<div class="cookie-bar" id="cookieBar" role="dialog" style="display:none">
+  <p>We use Google Analytics to understand traffic. <a href="/Privacy.html">Privacy policy</a></p>
+  <div class="cookie-btns"><button class="cookie-accept" id="cookieAccept">Accept</button><button class="cookie-decline" id="cookieDecline">Decline</button></div>
+</div>
+
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"HowTo","name":"How to Install ClockX on Windows 10 / 11","description":"Step-by-step guide to install ClockX desktop clock on Windows 10 and Windows 11.","totalTime":"PT1M","step":[{"@type":"HowToStep","position":1,"name":"Download the installer","text":"Download ClocX160_x64.exe from the Download page. The file is approximately 21 MB."},{"@type":"HowToStep","position":2,"name":"Run the installer","text":"Double-click ClocX160_x64.exe. If Windows SmartScreen appears, click More info then Run anyway."},{"@type":"HowToStep","position":3,"name":"Follow the setup wizard","text":"Click Next through each screen. Choose between Standard and Full installation. Full includes all 400+ skins."},{"@type":"HowToStep","position":4,"name":"ClockX appears on your desktop","text":"After installation ClockX starts automatically and places a floating clock on your Windows desktop."},{"@type":"HowToStep","position":5,"name":"Customize your clock","text":"Right-click the clock to access Style, Options, Alarms and other settings."},{"@type":"HowToStep","position":6,"name":"Optional: set to start with Windows","text":"Right-click → Options → General → enable Auto-load with Windows."}],"breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://clockx-app.github.io/"},{"@type":"ListItem","position":2,"name":"Install guide","item":"https://clockx-app.github.io/Install.html"}]}}
+</script>
+<script>
+  const GA_ID="G-DDBED4D1DJ";
+  function loadGA(){if(window._gaLoaded)return;window._gaLoaded=true;window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}window.gtag=gtag;gtag("js",new Date());gtag("config",GA_ID);const s=document.createElement("script");s.async=true;s.src="https://www.googletagmanager.com/gtag/js?id="+GA_ID;document.head.appendChild(s)}
+  document.addEventListener("DOMContentLoaded",function(){
+    document.querySelectorAll(".yr").forEach(function(e){e.textContent=new Date().getFullYear()});
+    const c=localStorage.getItem("cx_consent");
+    if(!c){document.getElementById("cookieBar").style.display="flex"}else if(c==="1"){loadGA()}
+    document.getElementById("cookieAccept").addEventListener("click",function(){localStorage.setItem("cx_consent","1");loadGA();document.getElementById("cookieBar").style.display="none"});
+    document.getElementById("cookieDecline").addEventListener("click",function(){localStorage.setItem("cx_consent","0");document.getElementById("cookieBar").style.display="none"});
+  });
+</script>
 </body>
 </html>

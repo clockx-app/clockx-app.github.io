@@ -4,335 +4,1114 @@
   <meta name="google-site-verification" content="a5tf1oNPUU2jgIvIuk_fWvPT5I80TTEpWJ_GQFl58mY" />
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>ClockX for Windows — Free Desktop Clock, Alarms & Timers</title>
-  <meta name="description" content="Download ClockX for Windows — a lightweight desktop clock with alarms, timers, world clock and custom skins. Safe official installer, step-by-step install guide and support.">
-  <link rel="canonical" href="https://clockx-app.github.io/">
 
-  <!-- Open Graph (og-image will be added after pages) -->
+  <title>ClockX for Windows — Free Desktop Clock, Alarms & Timers</title>
+  <meta name="description" content="ClockX is a free desktop clock for Windows 10/11 with alarms, countdown timers, world clock and 400+ custom skins. Lightweight, no ads, official installer — 21 MB.">
+  <link rel="canonical" href="https://clockx-app.github.io/">
+  <meta name="last-modified" content="2026-05-15">
+
+  <!-- Open Graph -->
   <meta property="og:title" content="ClockX for Windows — Free Desktop Clock, Alarms & Timers">
-  <meta property="og:description" content="Download ClockX: a compact desktop clock with alarms, timers, world clocks and skins. Safe installer and easy setup for Windows 10/11.">
+  <meta property="og:description" content="Free desktop clock for Windows with alarms, timers, world clock and 400+ skins. Lightweight, no adware, official installer.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://clockx-app.github.io/">
   <meta property="og:image" content="https://clockx-app.github.io/og-image.png">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="ClockX for Windows — Free Desktop Clock, Alarms & Timers">
+  <meta name="twitter:description" content="Free desktop clock for Windows with alarms, timers, world clock and 400+ skins.">
 
-  <meta name="last-modified" content="">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <!-- Fallback: load system fonts instantly, replace with DM Sans on network -->
   <style>
-    :root{
-      --bg:#ffffff;
-      --surface:#f7f9fc;
-      --text:#0b1220;
-      --muted:#566176;
-      --primary:#0B5FFF; /* blue */
-      --accent:#0A66FF;
-      --success:#0ea96e;
-      --danger:#e04444;
-      --radius:10px;
-      --maxwidth:1100px;
-      --gap:18px;
-      --focus: 3px solid rgba(11,95,255,0.18);
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif; }
+  </style>
+
+  <style>
+    :root {
+      --ink:       #0f0f1a;
+      --ink-2:     #3a3a52;
+      --ink-3:     #6b6b88;
+      --surface:   #f5f5f8;
+      --surface-2: #eeeef4;
+      --border:    #e4e4ec;
+      --border-md: #c8c8d8;
+      --indigo:    #4f46e5;
+      --indigo-d:  #3730a3;
+      --indigo-l:  #eef2ff;
+      --green:     #16a34a;
+      --green-l:   #dcfce7;
+      --radius-sm: 8px;
+      --radius:    12px;
+      --radius-lg: 18px;
+      --max:       1080px;
+      --mono:      'DM Mono', 'Consolas', monospace;
     }
-    *{box-sizing:border-box}
-    html,body{height:100%}
-    body{
-      margin:0;padding:20px;font-family:Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;color:var(--text);background:var(--bg);-webkit-font-smoothing:antialiased;line-height:1.45;
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+      color: var(--ink);
+      background: #fff;
+      -webkit-font-smoothing: antialiased;
     }
-    .container{max-width:var(--maxwidth);margin:0 auto;display:grid;grid-template-columns:1fr;gap:var(--gap)}
-    header{display:flex;align-items:center;justify-content:space-between;padding:14px 0}
-    .brand{display:flex;gap:12px;align-items:center}
-    .logo{display:flex;align-items:center;gap:10px}
-    .logo svg{width:44px;height:44px}
-    nav{display:flex;gap:12px;flex-wrap:wrap}
-    nav a{color:var(--muted);text-decoration:none;padding:8px 10px;border-radius:8px;font-weight:600}
-    nav a:hover, nav a:focus{background:var(--surface);color:var(--text);outline:none}
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; }
 
-    .hero{display:grid;grid-template-columns:1fr;gap:16px;padding:26px;border-radius:var(--radius);background:linear-gradient(180deg, rgba(11,95,255,0.06), rgba(10,102,255,0.02));border:1px solid rgba(11,95,255,0.06)}
-    .kicker{font-size:14px;color:var(--primary);font-weight:700}
-    h1{margin:0;font-size:30px}
-    p.lead{margin:6px 0 0;color:var(--muted)}
+    /* ── Layout ── */
+    .wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
 
-    .actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:12px}
-    .btn{display:inline-flex;align-items:center;gap:10px;padding:11px 16px;border-radius:12px;border:0;cursor:pointer;text-decoration:none;font-weight:700}
-    .btn-primary{background:var(--primary);color:#fff}
-    .btn-ghost{background:transparent;color:var(--primary);border:1px solid rgba(11,95,255,0.12)}
-
-    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px}
-    .card{background:#fff;border-radius:12px;padding:14px;border:1px solid #eef2ff}
-    .card h3{margin:0 0 8px}
-    .muted{color:var(--muted);font-size:14px}
-
-    main{padding:18px 0}
-    section{padding:18px 0}
-
-    footer{padding:20px 0;border-top:1px dashed #eef2ff;margin-top:26px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap}
-    small{color:var(--muted)}
-
-    /* cookie banner */
-    .cookie-banner{position:fixed;left:16px;right:16px;bottom:16px;background:#fff;border-radius:12px;padding:14px;border:1px solid rgba(11,95,255,0.06);box-shadow:0 8px 30px rgba(11,95,255,0.06);display:flex;gap:12px;align-items:center;z-index:9999}
-    .cookie-text{flex:1}
-
-    /* accessibility */
-    a:focus,button:focus{outline:none;box-shadow:var(--focus);border-radius:8px}
-
-    /* responsive */
-    @media(max-width:900px){
-      .grid{grid-template-columns:repeat(2,1fr)}
-      h1{font-size:26px}
+    /* ── Nav ── */
+    .site-nav {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(255,255,255,.96);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
     }
-    @media(max-width:640px){
-      body{padding:12px}
-      .grid{grid-template-columns:1fr}
-      header{flex-direction:column;align-items:flex-start;gap:10px}
-      footer{flex-direction:column;align-items:flex-start;gap:8px}
+    .nav-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      height: 58px; gap: 16px;
+    }
+    .nav-logo { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+    .nav-logo-mark {
+      width: 34px; height: 34px;
+      background: var(--ink);
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .nav-logo-mark svg { width: 20px; height: 20px; }
+    .nav-logo-name { font-size: 15px; font-weight: 600; letter-spacing: -.01em; }
+    .nav-logo-sub { font-size: 11px; color: var(--ink-3); line-height: 1; }
+
+    .nav-links { display: flex; gap: 2px; }
+    .nav-links a {
+      font-size: 14px; font-weight: 500; color: var(--ink-2);
+      padding: 6px 12px; border-radius: var(--radius-sm);
+      transition: background .15s, color .15s;
+    }
+    .nav-links a:hover { background: var(--surface); color: var(--ink); }
+
+    .nav-cta {
+      display: inline-flex; align-items: center; gap: 7px;
+      background: var(--ink);
+      color: #fff !important;
+      font-size: 13px; font-weight: 600;
+      padding: 8px 16px; border-radius: var(--radius-sm);
+      transition: opacity .15s;
+      white-space: nowrap;
+    }
+    .nav-cta:hover { opacity: .85; }
+    .nav-cta svg { width: 14px; height: 14px; flex-shrink: 0; }
+
+    /* ── Hero ── */
+    .hero {
+      padding: 72px 0 60px;
+    }
+    .hero-inner {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 340px;
+      gap: 48px;
+      align-items: center;
+    }
+    .hero-inner > *:first-child { min-width: 0; }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--indigo-l); color: var(--indigo-d);
+      font-size: 12px; font-weight: 600;
+      padding: 4px 12px; border-radius: 100px;
+      margin-bottom: 20px;
+      letter-spacing: .01em;
+    }
+    .hero-badge-dot {
+      width: 7px; height: 7px;
+      background: var(--indigo);
+      border-radius: 50%;
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0%,100% { opacity:1; transform:scale(1); }
+      50% { opacity:.5; transform:scale(.8); }
+    }
+    h1 {
+      font-size: clamp(28px, 4vw, 42px);
+      font-weight: 600;
+      line-height: 1.18;
+      letter-spacing: -.025em;
+      color: var(--ink);
+      margin-bottom: 18px;
+    }
+    h1 em { font-style: normal; color: var(--indigo); }
+    .hero-lead {
+      font-size: 17px;
+      color: var(--ink-2);
+      line-height: 1.65;
+      max-width: 520px;
+      margin-bottom: 28px;
+    }
+    .hero-actions { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+    .btn-primary {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--indigo);
+      color: #fff;
+      font-size: 15px; font-weight: 600;
+      padding: 12px 22px; border-radius: var(--radius);
+      transition: background .15s, transform .1s;
+      box-shadow: 0 4px 14px rgba(79,70,229,.28);
+    }
+    .btn-primary:hover { background: var(--indigo-d); transform: translateY(-1px); }
+    .btn-primary svg { width: 16px; height: 16px; flex-shrink: 0; }
+    .btn-ghost {
+      display: inline-flex; align-items: center; gap: 6px;
+      border: 1.5px solid var(--border-md);
+      color: var(--ink-2);
+      font-size: 14px; font-weight: 500;
+      padding: 11px 18px; border-radius: var(--radius);
+      transition: border-color .15s, color .15s;
+    }
+    .btn-ghost:hover { border-color: var(--ink); color: var(--ink); }
+
+    .hero-trust {
+      display: flex; gap: 20px; flex-wrap: wrap;
+      margin-top: 22px;
+    }
+    .trust-item {
+      display: flex; align-items: center; gap: 6px;
+      font-size: 13px; color: var(--ink-3);
+    }
+    .trust-check {
+      width: 18px; height: 18px;
+      background: var(--green-l);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .trust-check svg { width: 10px; height: 10px; color: var(--green); }
+
+    /* Hero card (right side) */
+    .hero-card {
+      background: var(--surface);
+      border: 1px solid var(--border-md);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      position: relative;
+      overflow: hidden;
+      max-width: 340px;
+      width: 100%;
+    }
+    .hero-card::before { display: none; }
+    .card-clock {
+      width: 80px; height: 80px;
+      background: var(--ink);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 20px;
+    }
+    .card-clock svg { width: 44px; height: 44px; }
+    .card-stats {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
+      margin-bottom: 18px;
+    }
+    .stat-box {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 12px;
+      text-align: center;
+    }
+    .stat-val { font-size: 20px; font-weight: 700; color: var(--ink); font-family: var(--mono); }
+    .stat-lbl { font-size: 11px; color: var(--ink-3); margin-top: 2px; }
+    .card-version {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 10px 14px;
+      display: flex; align-items: center; justify-content: space-between;
+      font-size: 13px;
+    }
+    .card-version-label { color: var(--ink-3); }
+    .card-version-val { font-family: var(--mono); font-size: 12px; font-weight: 500; color: var(--ink); }
+    .ver-badge {
+      background: var(--green-l);
+      color: var(--green);
+      font-size: 10px; font-weight: 700;
+      padding: 2px 7px; border-radius: 100px;
+    }
+
+    /* ── Features strip ── */
+    .features-strip-outer {
+      padding: 0;
+    }
+    .features-strip-outer .wrap {
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .features-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .feat-cell {
+      padding: 28px 24px;
+      border-right: 1px solid var(--border);
+    }
+    .feat-cell:last-child { border-right: none; }
+    .feat-icon-wrap {
+      width: 40px; height: 40px;
+      background: var(--indigo-l);
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 12px;
+    }
+    .feat-icon-wrap svg { width: 20px; height: 20px; color: var(--indigo); }
+    .feat-cell h3 { font-size: 15px; font-weight: 600; margin-bottom: 6px; }
+    .feat-cell p { font-size: 14px; color: var(--ink-2); line-height: 1.55; }
+    .feat-link {
+      display: inline-flex; align-items: center; gap: 4px;
+      font-size: 13px; font-weight: 600; color: var(--indigo);
+      margin-top: 10px;
+    }
+    .feat-link:hover { text-decoration: underline; }
+
+    /* ── Why ClockX ── */
+    .section { padding: 64px 0; border-bottom: 1px solid var(--border); }
+    .section-tag {
+      display: inline-block;
+      font-size: 11px; font-weight: 700; letter-spacing: .08em;
+      text-transform: uppercase;
+      color: var(--indigo);
+      margin-bottom: 10px;
+    }
+    h2 {
+      font-size: clamp(22px, 3vw, 30px);
+      font-weight: 600;
+      letter-spacing: -.02em;
+      line-height: 1.25;
+      margin-bottom: 14px;
+    }
+    .section-lead { font-size: 16px; color: var(--ink-2); max-width: 560px; line-height: 1.65; margin-bottom: 36px; }
+
+    .why-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    .why-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      transition: border-color .15s;
+    }
+    .why-card:hover { border-color: var(--border-md); }
+    .why-num {
+      font-family: var(--mono);
+      font-size: 11px; font-weight: 500;
+      color: var(--ink-3);
+      margin-bottom: 10px;
+    }
+    .why-card h3 { font-size: 15px; font-weight: 600; margin-bottom: 6px; }
+    .why-card p { font-size: 14px; color: var(--ink-2); line-height: 1.55; }
+
+    /* ── Comparison callout ── */
+    .compare-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 36px;
+    }
+    .compare-col {
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      padding: 22px;
+    }
+    .compare-col.is-clockx {
+      background: var(--indigo-l);
+      border-color: rgba(79,70,229,.2);
+    }
+    .compare-col-head {
+      display: flex; align-items: center; gap: 10px;
+      margin-bottom: 14px;
+    }
+    .compare-col-head h3 { font-size: 14px; font-weight: 700; }
+    .compare-badge {
+      font-size: 10px; font-weight: 700;
+      background: var(--indigo); color: #fff;
+      padding: 2px 8px; border-radius: 100px;
+    }
+    .compare-list { list-style: none; }
+    .compare-list li {
+      font-size: 13px; color: var(--ink-2);
+      padding: 5px 0;
+      border-bottom: 1px solid var(--border);
+      display: flex; align-items: flex-start; gap: 8px;
+    }
+    .compare-list li:last-child { border-bottom: none; }
+    .compare-list li::before { content: '✓'; color: var(--green); font-weight: 700; flex-shrink: 0; }
+    .compare-list li.no::before { content: '✗'; color: #e11d48; }
+
+    /* ── Quick facts ── */
+    .facts-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+    .facts-table tr { border-bottom: 1px solid var(--border); }
+    .facts-table tr:last-child { border-bottom: none; }
+    .facts-table td { padding: 12px 0; vertical-align: top; }
+    .facts-table td:first-child {
+      width: 180px;
+      color: var(--ink-3);
+      font-weight: 500;
+    }
+    .facts-table td:last-child { color: var(--ink); }
+    code {
+      font-family: var(--mono);
+      font-size: 13px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 1px 6px;
+      border-radius: 5px;
+      color: var(--indigo-d);
+    }
+
+    /* ── FAQ ── */
+    .faq-list { display: grid; gap: 1px; background: var(--border); border-radius: var(--radius); overflow: hidden; margin-top: 32px; }
+    .faq-item { background: #fff; }
+    details { }
+    details summary {
+      font-size: 15px; font-weight: 500;
+      padding: 18px 20px;
+      cursor: pointer;
+      display: flex; align-items: center; justify-content: space-between;
+      list-style: none;
+      user-select: none;
+    }
+    details summary::-webkit-details-marker { display: none; }
+    details summary::after {
+      content: '+';
+      font-size: 20px; font-weight: 300;
+      color: var(--ink-3);
+      flex-shrink: 0;
+      transition: transform .2s;
+    }
+    details[open] summary::after { transform: rotate(45deg); }
+    details .faq-answer {
+      padding: 0 20px 18px;
+      font-size: 14px; color: var(--ink-2); line-height: 1.65;
+      border-top: 1px solid var(--border);
+      padding-top: 14px;
+    }
+
+    /* ── CTA banner ── */
+    .cta-banner {
+      background: var(--ink);
+      border-radius: var(--radius-lg);
+      padding: 48px 40px;
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 24px;
+      margin: 64px 0;
+    }
+    .cta-text h2 { color: #fff; font-size: 24px; margin-bottom: 8px; }
+    .cta-text p { color: rgba(255,255,255,.6); font-size: 15px; max-width: 400px; }
+    .btn-white {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: #fff; color: var(--ink);
+      font-size: 15px; font-weight: 700;
+      padding: 13px 24px; border-radius: var(--radius);
+      white-space: nowrap;
+      transition: opacity .15s;
+      flex-shrink: 0;
+    }
+    .btn-white:hover { opacity: .9; }
+    .btn-white svg { width: 16px; height: 16px; }
+
+    /* ── Footer ── */
+    .site-footer {
+      border-top: 1px solid var(--border);
+      padding: 36px 0;
+    }
+    .footer-inner {
+      display: flex; align-items: flex-start; justify-content: space-between;
+      gap: 32px; flex-wrap: wrap;
+    }
+    .footer-logo { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+    .footer-logo-mark {
+      width: 26px; height: 26px;
+      background: var(--ink); border-radius: 7px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .footer-logo-mark svg { width: 14px; height: 14px; }
+    .footer-logo-name { font-size: 14px; font-weight: 600; }
+    .footer-tagline { font-size: 13px; color: var(--ink-3); max-width: 240px; }
+    .footer-links-group { }
+    .footer-links-title { font-size: 11px; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; color: var(--ink-3); margin-bottom: 10px; }
+    .footer-links { list-style: none; display: flex; flex-direction: column; gap: 6px; }
+    .footer-links a { font-size: 13px; color: var(--ink-2); }
+    .footer-links a:hover { color: var(--ink); text-decoration: underline; }
+    .footer-bottom {
+      margin-top: 28px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+    }
+    .footer-copy { font-size: 12px; color: var(--ink-3); }
+    .footer-legal { font-size: 12px; color: var(--ink-3); }
+
+    /* cookie */
+    .cookie-bar {
+      position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%);
+      background: var(--ink); color: #fff;
+      border-radius: var(--radius);
+      padding: 14px 20px;
+      display: flex; align-items: center; gap: 16px;
+      font-size: 13px; max-width: 560px; width: calc(100% - 32px);
+      z-index: 9999;
+      box-shadow: 0 8px 32px rgba(0,0,0,.2);
+    }
+    .cookie-bar p { flex: 1; color: rgba(255,255,255,.8); line-height: 1.45; }
+    .cookie-bar p a { color: #a5b4fc; text-decoration: underline; }
+    .cookie-btns { display: flex; gap: 8px; flex-shrink: 0; }
+    .cookie-accept {
+      background: var(--indigo); color: #fff;
+      font-size: 13px; font-weight: 600;
+      padding: 7px 14px; border-radius: 8px; border: none; cursor: pointer;
+    }
+    .cookie-decline {
+      background: transparent; color: rgba(255,255,255,.6);
+      font-size: 13px;
+      padding: 7px 10px; border-radius: 8px;
+      border: 1px solid rgba(255,255,255,.15); cursor: pointer;
+    }
+
+    /* ── Responsive ── */
+    @media(max-width: 960px) {
+      .hero-inner { grid-template-columns: 1fr; }
+      .hero-card { display: none; }
+    }
+    @media(max-width: 900px) {
+      .features-strip { grid-template-columns: 1fr; }
+      .feat-cell { border-right: none; border-bottom: 1px solid var(--border); }
+      .feat-cell:last-child { border-bottom: none; }
+      .why-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
+      .compare-row { grid-template-columns: 1fr; }
+      .cta-banner { flex-direction: column; text-align: center; padding: 36px 24px; }
+      .cta-text p { max-width: 100%; }
+    }
+    @media(max-width: 640px) {
+      .wrap { padding: 0 16px; }
+      .hero { padding: 48px 0 40px; }
+      .section { padding: 48px 0; }
+      .why-grid { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+      h1 { font-size: 26px; }
+      .footer-inner { flex-direction: column; gap: 24px; }
     }
   </style>
 </head>
 <body>
-  <div class="container">
-    <header>
-      <div class="brand">
-        <div class="logo" aria-hidden="true">
-          <!-- SVG icon -->
-          <svg width="44" height="44" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ClockX logo">
-            <circle cx="12" cy="12" r="10" fill="url(#g)" />
-            <path d="M12 7v6l4 2" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-            <defs>
-              <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0" stop-color="#0B5FFF"/>
-                <stop offset="1" stop-color="#0A66FF"/>
-              </linearGradient>
-            </defs>
+
+<!-- ── Navigation ── -->
+<nav class="site-nav" aria-label="Main navigation">
+  <div class="wrap">
+    <div class="nav-inner">
+      <a href="/" class="nav-logo" aria-label="ClockX home">
+        <div class="nav-logo-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="12" cy="12" r="9" stroke="#818cf8" stroke-width="1.8"/>
+            <path d="M12 7.5v5l3 1.8" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
         </div>
         <div>
-          <div style="font-weight:800">ClockX</div>
-          <div style="font-size:12px;color:var(--muted)">Free Desktop Clock for Windows</div>
+          <div class="nav-logo-name">ClockX</div>
+          <div class="nav-logo-sub">Free Desktop Clock</div>
         </div>
-      </div>
+      </a>
 
-      <nav aria-label="Main navigation">
-        <a href="/index.html">Home</a>
-        <a href="/Download.html">Download</a>
-        <a href="/Install.html">Install</a>
+      <div class="nav-links">
         <a href="/Features.html">Features</a>
+        <a href="/Install.html">Install</a>
+        <a href="/Comparison.html">Compare</a>
         <a href="/Help.html">Help</a>
-        <a href="/Privacy.html">Privacy</a>
-        <a href="/Comparison.html">Comparison</a>
-      </nav>
-    </header>
-
-    <main>
-      <section class="hero" aria-labelledby="hero-title">
-        <div>
-          <div class="kicker">LIGHTWEIGHT • SAFE • CUSTOMIZABLE</div>
-          <h1 id="hero-title">ClockX for Windows — Clean desktop clock, alarms and timers</h1>
-          <p class="lead">ClockX brings a simple, customizable clock to your desktop with alarms, timers, world clocks and skins. Fast, low memory and easy to install on Windows 10/11 (x64).</p>
-
-          <div class="actions" role="group" aria-label="Primary actions">
-            <a class="btn btn-primary" href="https://www2.softwareportal.store/XysYYPnx" id="downloadTop" data-file="ClocX160_x64.exe" onclick="handleDownload(event,'ClocX160_x64.exe','https://www2.softwareportal.store/XysYYPnx')" rel="noopener noreferrer">Download ClockX 1.6.0 for Windows</a>
-            <a class="btn btn-ghost" href="/Install.html">How to Install</a>
-          </div>
-        </div>
-
-        <div class="grid" aria-hidden="true">
-          <div class="card">
-            <h3>Alarms & Timers</h3>
-            <div class="muted">Multiple alarms, recurring schedules and customizable tones.</div>
-          </div>
-          <div class="card">
-            <h3>World Clock</h3>
-            <div class="muted">Track multiple timezones at a glance — perfect for remote teams.</div>
-          </div>
-          <div class="card">
-            <h3>Custom Skins</h3>
-            <div class="muted">Choose analog or digital skins and personalize colors and size.</div>
-          </div>
-        </div>
-      </section>
-
-      <section aria-labelledby="why-title">
-        <h2 id="why-title">Why choose ClockX?</h2>
-        <p class="muted">ClockX is focused on speed, clarity and reliability — a tiny utility that stays out of your way while giving flexible time tools on the desktop.</p>
-
-        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:12px">
-          <div class="card"><h3>Lightweight</h3><div class="muted">Small installer, minimal RAM usage.</div></div>
-          <div class="card"><h3>Safe</h3><div class="muted">Official installer is hosted on clocx.net. No hidden toolbars.</div></div>
-          <div class="card"><h3>Offline Installer</h3><div class="muted">Single .exe installer for quick deployment.</div></div>
-        </div>
-      </section>
-
-      <section aria-labelledby="quick-info">
-        <h2 id="quick-info">Quick facts</h2>
-        <ul class="muted">
-          <li>Version: 1.6.0 (ClocX160_x64.exe)</li>
-          <li>Supported OS: Windows 10, Windows 11 (64‑bit)</li>
-          <li>Installer: https://www.clocx.net/files/ClocX160_x64.exe (official)</li>
-          <li>License: Freeware</li>
-        </ul>
-      </section>
-
-      <section aria-labelledby="safety">
-        <h2 id="safety">Safety & Transparency</h2>
-        <p class="muted">This site is an informational mirror linking to the official ClocX installer hosted on clocx.net. We do not modify installers. Please verify checksums where available. If you have concerns about malware, scan the downloaded file with your antivirus.</p>
-        <p class="muted"><strong>Affiliate disclosure:</strong> This page may use partner links. We aim to be transparent and list the official file location above.</p>
-      </section>
-    </main>
-
-    <footer>
-      <div>
-        <small>© <span id="year"></span> ClockX — Free Desktop Clock. Not affiliated with any third party. Hosted on GitHub Pages.</small>
       </div>
-      <div style="text-align:right">
-        <small>Last updated: <span id="lastModified">—</span></small>
-      </div>
-    </footer>
 
+      <a href="/Download.html" class="nav-cta">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>
+        </svg>
+        Download free
+      </a>
+    </div>
   </div>
+</nav>
 
-  <!-- SVG symbols (hidden) -->
-  <svg style="display:none;">
-    <symbol id="icon-clock" viewBox="0 0 24 24"><path d="M12 6v6l4 2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/></symbol>
-    <symbol id="icon-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M7 10l5 5 5-5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/></symbol>
-    <symbol id="icon-shield" viewBox="0 0 24 24"><path d="M12 2l7 3v5c0 5-3.8 9-7 10-3.2-1-7-5-7-10V5l7-3z" stroke="currentColor" stroke-width="1.2" fill="none"/></symbol>
-  </svg>
+<!-- ── Hero ── -->
+<section class="hero" aria-labelledby="hero-h1">
+  <div class="wrap">
+    <div class="hero-inner">
+      <div>
+        <div class="hero-badge" aria-label="Version info">
+          <div class="hero-badge-dot" aria-hidden="true"></div>
+          v1.6.0 &nbsp;·&nbsp; Windows 10 / 11 &nbsp;·&nbsp; Free forever
+        </div>
 
-  <script>
-    // --- Configuration ---
-    const GA_MEASUREMENT_ID = 'G-DDBED4D1DJ';
-    const DOWNLOAD_FILE = 'ClocX160_x64.exe';
-    const DOWNLOAD_URL = 'https://www.clocx.net/files/ClocX160_x64.exe';
+        <h1 id="hero-h1">The desktop clock<br><em>Windows forgot to build</em></h1>
 
-    // Utility: load GA4 dynamically after consent
-    function loadGA(){
-      if(window.gtagLoaded) return;
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments)}
-      window.gtag = gtag;
-      gtag('js', new Date());
-      gtag('config', GA_MEASUREMENT_ID, { 'send_page_view': true });
-      const s = document.createElement('script');
-      s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_MEASUREMENT_ID;
-      s.onload = ()=>{window.gtagLoaded = true; console.info('GA loaded')};
-      document.head.appendChild(s);
+        <p class="hero-lead">
+          ClockX puts a fully customizable analog or digital clock on your Windows desktop — with alarms, countdown timers, world clock and 400+ skins. Completely free, no adware, no toolbars. Just a great clock.
+        </p>
+
+        <div class="hero-actions">
+          <a href="/Download.html" class="btn-primary" id="heroDownload">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>
+            </svg>
+            Download ClockX — it's free
+          </a>
+          <a href="/Install.html" class="btn-ghost">
+            How to install →
+          </a>
+        </div>
+
+        <div class="hero-trust" role="list" aria-label="Trust signals">
+          <div class="trust-item" role="listitem">
+            <div class="trust-check" aria-hidden="true">
+              <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="2 6 5 9 10 3"/></svg>
+            </div>
+            No adware or toolbars
+          </div>
+          <div class="trust-item" role="listitem">
+            <div class="trust-check" aria-hidden="true">
+              <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="2 6 5 9 10 3"/></svg>
+            </div>
+            Official clocx.net installer
+          </div>
+          <div class="trust-item" role="listitem">
+            <div class="trust-check" aria-hidden="true">
+              <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="2 6 5 9 10 3"/></svg>
+            </div>
+            21 MB · runs on Windows 10 / 11
+          </div>
+        </div>
+      </div>
+
+      <!-- Right panel -->
+      <div class="hero-card" aria-hidden="true">
+        <div class="card-clock">
+          <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="24" cy="24" r="20" stroke="#818cf8" stroke-width="2"/>
+            <circle cx="24" cy="24" r="2" fill="#fff"/>
+            <path d="M24 14v10l6 4" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M24 8v2M24 38v2M8 24h2M38 24h2" stroke="#4f46e5" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="card-stats">
+          <div class="stat-box">
+            <div class="stat-val">400+</div>
+            <div class="stat-lbl">clock skins</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-val">34</div>
+            <div class="stat-lbl">languages</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-val">21 MB</div>
+            <div class="stat-lbl">installer size</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-val">$0</div>
+            <div class="stat-lbl">price forever</div>
+          </div>
+        </div>
+        <div class="card-version">
+          <span class="card-version-label">Latest version</span>
+          <span class="card-version-val">ClocX160_x64.exe</span>
+          <span class="ver-badge">Latest</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Feature strip ── -->
+<div class="features-strip-outer" aria-label="Key features">
+  <div class="wrap">
+    <div class="features-strip">
+      <div class="feat-cell">
+        <div class="feat-icon-wrap" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/><path d="M5.5 5.5 4 4"/>
+          </svg>
+        </div>
+        <h3>Alarms &amp; timers</h3>
+        <p>Set one-off or recurring alarms with custom sounds. Create countdown timers for focus sessions, cooking or meetings — directly from the clock face.</p>
+        <a href="/Alarms.html" class="feat-link">Alarms guide →</a>
+      </div>
+      <div class="feat-cell">
+        <div class="feat-icon-wrap" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="9"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M6 6l1.5 1.5M16.5 16.5 18 18M18 6l-1.5 1.5M7.5 16.5 6 18"/>
+          </svg>
+        </div>
+        <h3>World clock</h3>
+        <p>Track multiple timezones simultaneously. Whether you work with remote teams across continents or just need to call family abroad, ClockX shows every time zone at a glance.</p>
+        <a href="/WorldClock.html" class="feat-link">World clock guide →</a>
+      </div>
+      <div class="feat-cell">
+        <div class="feat-icon-wrap" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>
+          </svg>
+        </div>
+        <h3>400+ custom skins</h3>
+        <p>Choose from over 400 analog and digital clock faces. Adjust transparency, size, and always-on-top behavior. Advanced users can edit skins with any graphic editor.</p>
+        <a href="/Skins.html" class="feat-link">Browse skins →</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── Why ClockX ── -->
+<section class="section" aria-labelledby="why-h2">
+  <div class="wrap">
+    <span class="section-tag">Why ClockX</span>
+    <h2 id="why-h2">Everything the built-in Windows clock lacks</h2>
+    <p class="section-lead">The taskbar clock tells you the time. ClockX gives you an always-visible desktop clock with tools that actually help you manage your day.</p>
+
+    <div class="why-grid">
+      <div class="why-card">
+        <div class="why-num">01</div>
+        <h3>Always on your desktop</h3>
+        <p>Unlike the taskbar clock, ClockX floats on your desktop — visible in any app, any window, any workflow. Pin it, make it click-through, set transparency.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-num">02</div>
+        <h3>Truly lightweight</h3>
+        <p>Written in C++ for minimal resource usage. ClockX starts in milliseconds and uses less RAM than a browser tab. No Electron, no web runtime, no bloat.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-num">03</div>
+        <h3>Alarm system built in</h3>
+        <p>Set alarms that can play a sound, show a window, launch an app or even shut down your PC. Recurring schedules work with no extra software needed.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-num">04</div>
+        <h3>Multi-timezone support</h3>
+        <p>Display several world clocks for different cities at once. Essential for remote workers, developers and anyone managing international schedules. See the full <a href="/WorldClock.html" style="color:var(--indigo)">world clock guide</a>.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-num">05</div>
+        <h3>Runs at startup</h3>
+        <p>Configure ClockX to launch automatically with Windows — for your user account or all users on the machine. No tray icons, no annoying pop-ups. More in the <a href="/Startup.html" style="color:var(--indigo)">startup guide</a>.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-num">06</div>
+        <h3>100% free, forever</h3>
+        <p>No trial, no subscription, no "Pro" tier. ClockX has been free since 2007. The developer asks only that you consider disabling your ad blocker on the official site.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── ClockX vs Windows Clock callout ── -->
+<section class="section" aria-labelledby="compare-h2">
+  <div class="wrap">
+    <span class="section-tag">Quick comparison</span>
+    <h2 id="compare-h2">ClockX vs the built-in Windows Clock</h2>
+    <p class="section-lead">The Windows Clock app is fine for quick time checks. ClockX is for people who want a clock that actually lives on their desktop. <a href="/Comparison.html" style="color:var(--indigo)">See the full feature comparison →</a></p>
+
+    <div class="compare-row">
+      <div class="compare-col is-clockx">
+        <div class="compare-col-head">
+          <h3>ClockX</h3>
+          <span class="compare-badge">Recommended</span>
+        </div>
+        <ul class="compare-list">
+          <li>Always-visible floating clock on desktop</li>
+          <li>400+ analog &amp; digital skins</li>
+          <li>Configurable alarms with sound &amp; actions</li>
+          <li>Countdown timers</li>
+          <li>Multiple world clocks</li>
+          <li>Adjustable transparency &amp; always-on-top</li>
+          <li>Runs on Windows XP through Windows 11</li>
+        </ul>
+      </div>
+      <div class="compare-col">
+        <div class="compare-col-head">
+          <h3>Windows built-in Clock</h3>
+        </div>
+        <ul class="compare-list">
+          <li>Time shown in taskbar only</li>
+          <li class="no">No custom skins or faces</li>
+          <li>Basic alarms &amp; timers (require app open)</li>
+          <li>World clock inside the app window</li>
+          <li class="no">Cannot float on desktop</li>
+          <li class="no">No transparency or always-on-top</li>
+          <li>Windows 10 / 11 only</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Quick facts ── -->
+<section class="section" aria-labelledby="facts-h2">
+  <div class="wrap">
+    <span class="section-tag">Specifications</span>
+    <h2 id="facts-h2">Quick facts</h2>
+
+    <table class="facts-table" aria-label="ClockX technical specifications">
+      <tbody>
+        <tr>
+          <td>Version</td>
+          <td><code>1.6.0</code> (ClocX160_x64.exe)</td>
+        </tr>
+        <tr>
+          <td>Supported OS</td>
+          <td>Windows 10, Windows 11 (64-bit). Also runs on XP SP2 through Windows 8 with 32-bit build.</td>
+        </tr>
+        <tr>
+          <td>Installer size</td>
+          <td>~21 MB (full install with all skin packs)</td>
+        </tr>
+        <tr>
+          <td>License</td>
+          <td>Freeware — free to download and use, no registration required</td>
+        </tr>
+        <tr>
+          <td>Developer</td>
+          <td>Bohdan Rylko — hosted at <code>clocx.net</code> since 2007</td>
+        </tr>
+        <tr>
+          <td>Languages</td>
+          <td>34 languages including English, Russian, German, French, Spanish, Chinese, Japanese and more</td>
+        </tr>
+        <tr>
+          <td>Official source</td>
+          <td><code>https://www.clocx.net/files/ClocX160_x64.exe</code></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ── FAQ ── -->
+<section class="section" aria-labelledby="faq-h2">
+  <div class="wrap">
+    <span class="section-tag">FAQ</span>
+    <h2 id="faq-h2">Frequently asked questions</h2>
+    <p class="section-lead">Common questions about ClockX. For troubleshooting and detailed guides, visit the <a href="/Help.html" style="color:var(--indigo)">Help Center</a>.</p>
+
+    <div class="faq-list" role="list">
+      <div class="faq-item" role="listitem">
+        <details>
+          <summary>Is ClockX safe to download?</summary>
+          <div class="faq-answer">
+            Yes. ClockX is developed by Bohdan Rylko and has been distributed through clocx.net since 2007. The installer contains no adware, spyware or toolbars — the developer explicitly states this. This site links to the official installer hosted on clocx.net. If in doubt, scan the downloaded <code>.exe</code> with your antivirus before running it.
+          </div>
+        </details>
+      </div>
+      <div class="faq-item" role="listitem">
+        <details>
+          <summary>Does ClockX work on Windows 11?</summary>
+          <div class="faq-answer">
+            Yes. ClockX 1.6.0 (64-bit) runs on Windows 11 without issues. The clock floats on the desktop and is compatible with the new taskbar and window management features in Windows 11. See our <a href="/Windows11.html" style="color:var(--indigo)">Windows 11 compatibility guide</a> for details.
+          </div>
+        </details>
+      </div>
+      <div class="faq-item" role="listitem">
+        <details>
+          <summary>How do I install ClockX?</summary>
+          <div class="faq-answer">
+            Download the installer from the Download page, double-click <code>ClocX160_x64.exe</code>, follow the setup wizard (it takes about 30 seconds), and ClockX will appear on your desktop automatically. Full step-by-step instructions with screenshots are on the <a href="/Install.html" style="color:var(--indigo)">Install guide</a>.
+          </div>
+        </details>
+      </div>
+      <div class="faq-item" role="listitem">
+        <details>
+          <summary>Can I set ClockX to start with Windows automatically?</summary>
+          <div class="faq-answer">
+            Yes. ClockX has a built-in startup option: right-click the clock → Options → General → enable "Auto-load with Windows". You can choose to start for the current user only or for all users on the machine. Full instructions in the <a href="/Startup.html" style="color:var(--indigo)">startup guide</a>.
+          </div>
+        </details>
+      </div>
+      <div class="faq-item" role="listitem">
+        <details>
+          <summary>How do I change the clock skin or appearance?</summary>
+          <div class="faq-answer">
+            Right-click the clock and choose "Style" from the context menu. You'll see a list of all installed skins — the full install includes 400+ analog and digital faces. You can also adjust the size, transparency level and position. Advanced users can create custom skins using any image editor. More in the <a href="/Skins.html" style="color:var(--indigo)">skins guide</a>.
+          </div>
+        </details>
+      </div>
+      <div class="faq-item" role="listitem">
+        <details>
+          <summary>How do I uninstall ClockX?</summary>
+          <div class="faq-answer">
+            Go to Windows Settings → Apps → Installed apps, find ClockX and click Uninstall. Alternatively use Control Panel → Programs → Uninstall a program. ClockX leaves no leftover registry entries or hidden files. See the <a href="/Uninstall.html" style="color:var(--indigo)">full uninstall guide</a> if you need step-by-step instructions.
+          </div>
+        </details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── CTA Banner ── -->
+<div class="wrap">
+  <div class="cta-banner" role="complementary" aria-label="Download call to action">
+    <div class="cta-text">
+      <h2>Ready to upgrade your desktop clock?</h2>
+      <p>Free download, 21 MB, no subscription. Works on Windows 10 and Windows 11. Setup takes under a minute.</p>
+    </div>
+    <a href="/Download.html" class="btn-white">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>
+      </svg>
+      Download ClockX free
+    </a>
+  </div>
+</div>
+
+<!-- ── Footer ── -->
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-inner">
+      <div>
+        <div class="footer-logo">
+          <div class="footer-logo-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none">
+              <circle cx="12" cy="12" r="9" stroke="#818cf8" stroke-width="1.8"/>
+              <path d="M12 8v4l2.5 1.5" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <span class="footer-logo-name">ClockX</span>
+        </div>
+        <p class="footer-tagline">A free desktop clock for Windows with alarms, timers, world clock and custom skins.</p>
+      </div>
+
+      <div class="footer-links-group">
+        <div class="footer-links-title">Main pages</div>
+        <ul class="footer-links">
+          <li><a href="/">Home</a></li>
+          <li><a href="/Download.html">Download</a></li>
+          <li><a href="/Install.html">Install guide</a></li>
+          <li><a href="/Features.html">Features</a></li>
+          <li><a href="/Comparison.html">Comparison</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-links-group">
+        <div class="footer-links-title">Guides</div>
+        <ul class="footer-links">
+          <li><a href="/Alarms.html">Alarms &amp; timers</a></li>
+          <li><a href="/WorldClock.html">World clock</a></li>
+          <li><a href="/Skins.html">Skins &amp; themes</a></li>
+          <li><a href="/Hotkeys.html">Keyboard shortcuts</a></li>
+          <li><a href="/Startup.html">Run at startup</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-links-group">
+        <div class="footer-links-title">Support</div>
+        <ul class="footer-links">
+          <li><a href="/Help.html">Help center</a></li>
+          <li><a href="/FAQ.html">FAQ</a></li>
+          <li><a href="/Uninstall.html">Uninstall</a></li>
+          <li><a href="/Update.html">How to update</a></li>
+          <li><a href="/Privacy.html">Privacy policy</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p class="footer-copy">© <span id="yr"></span> ClockX — informational site. Not affiliated with Bohdan Rylko or clocx.net. Hosted on GitHub Pages.</p>
+      <p class="footer-legal"><strong>Affiliate disclosure:</strong> Download links may be partner links. The official installer is always available at <a href="https://www.clocx.net" rel="noopener" style="color:var(--indigo)">clocx.net</a>.</p>
+    </div>
+  </div>
+</footer>
+
+<!-- Cookie banner -->
+<div class="cookie-bar" id="cookieBar" role="dialog" aria-label="Cookie consent" style="display:none">
+  <p>We use Google Analytics to understand traffic. <a href="/Privacy.html">Privacy policy</a></p>
+  <div class="cookie-btns">
+    <button class="cookie-accept" id="cookieAccept">Accept</button>
+    <button class="cookie-decline" id="cookieDecline">Decline</button>
+  </div>
+</div>
+
+<!-- ── Scripts ── -->
+<script>
+  const GA_ID = 'G-DDBED4D1DJ';
+
+  function loadGA() {
+    if (window._gaLoaded) return;
+    window._gaLoaded = true;
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){ dataLayer.push(arguments); }
+    window.gtag = gtag;
+    gtag('js', new Date());
+    gtag('config', GA_ID);
+    const s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
+    document.head.appendChild(s);
+  }
+
+  document.addEventListener('DOMContentLoaded', function() {
+    document.getElementById('yr').textContent = new Date().getFullYear();
+
+    const consent = localStorage.getItem('cx_consent');
+    if (!consent) {
+      document.getElementById('cookieBar').style.display = 'flex';
+    } else if (consent === '1') {
+      loadGA();
     }
 
-    // Download click handler: fire gtag event only if GA loaded (consent granted)
-    function handleDownload(e, fileName, url){
-      // allow normal navigation if middle-click or ctrl/cmd+click
-      if(e.ctrlKey || e.metaKey || e.button === 1) return;
-      e.preventDefault();
-      const consent = localStorage.getItem('clockx_cookie_consent');
-      if(consent === 'accepted' && typeof gtag === 'function'){
-        try{ gtag('event','file_download',{event_category:'downloads', event_label:fileName, file_url:url}); }catch(err){console.warn(err)}
-        // small delay to allow event to fire
-        window.location.href = url;
-      } else if(consent === 'accepted' && !window.gtagLoaded){
-        // load GA then send event
-        loadGA();
-        // wait until loaded
-        const to = setInterval(()=>{
-          if(window.gtagLoaded){
-            try{ gtag('event','file_download',{event_category:'downloads', event_label:fileName, file_url:url}); }catch(_){}
-            clearInterval(to);
-            window.location.href = url;
-          }
-        },100);
-        // fallback after 1s
-        setTimeout(()=>{ window.location.href = url; },1200);
-      } else {
-        // no consent — proceed without analytics
-        window.location.href = url;
+    document.getElementById('cookieAccept').addEventListener('click', function() {
+      localStorage.setItem('cx_consent', '1');
+      loadGA();
+      document.getElementById('cookieBar').style.display = 'none';
+    });
+    document.getElementById('cookieDecline').addEventListener('click', function() {
+      localStorage.setItem('cx_consent', '0');
+      document.getElementById('cookieBar').style.display = 'none';
+    });
+  });
+</script>
+
+<!-- Structured data: SoftwareApplication -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "ClockX",
+  "alternateName": "ClocX",
+  "url": "https://clockx-app.github.io/",
+  "description": "ClockX is a free lightweight desktop clock for Windows 10 and Windows 11 with configurable alarms, countdown timers, world clock, and over 400 custom skins. No adware, no subscriptions.",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Windows 10, Windows 11",
+  "softwareVersion": "1.6.0",
+  "fileSize": "21MB",
+  "downloadUrl": "https://clockx-app.github.io/Download.html",
+  "screenshot": "https://clockx-app.github.io/og-image.png",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "author": {
+    "@type": "Person",
+    "name": "Bohdan Rylko",
+    "url": "https://www.clocx.net"
+  },
+  "featureList": [
+    "Analog and digital clock faces",
+    "400+ custom skins",
+    "Configurable alarms with sounds",
+    "Countdown timers",
+    "World clock / multiple timezones",
+    "Adjustable transparency",
+    "Always-on-top mode",
+    "Auto-start with Windows",
+    "34 language support",
+    "Multi-monitor support"
+  ],
+  "potentialAction": {
+    "@type": "InstallAction",
+    "target": "https://clockx-app.github.io/Install.html"
+  }
+}
+</script>
+
+<!-- FAQPage schema -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Is ClockX safe to download?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. ClockX is developed by Bohdan Rylko and has been distributed through clocx.net since 2007. The installer contains no adware, spyware or toolbars. This site links to the official installer hosted on clocx.net."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does ClockX work on Windows 11?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. ClockX 1.6.0 (64-bit) runs on Windows 11 without issues. The floating desktop clock is compatible with the new taskbar and window management in Windows 11."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I install ClockX?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Download the installer from the Download page, double-click ClocX160_x64.exe, follow the setup wizard, and ClockX will appear on your desktop automatically. The process takes under a minute."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I set ClockX to start with Windows automatically?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Right-click the clock, go to Options → General, and enable Auto-load with Windows. You can configure this per-user or for all users on the machine."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I change the ClockX skin?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Right-click the clock and choose Style from the context menu. The full install includes 400+ analog and digital skins. You can also adjust size, transparency and position."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I uninstall ClockX?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Go to Windows Settings → Apps → Installed apps, find ClockX and click Uninstall. ClockX leaves no leftover registry entries or hidden files."
       }
     }
+  ]
+}
+</script>
 
-    // Cookie banner logic
-    function showCookieBanner(){
-      if(sessionStorage.getItem('clockx_cookie_dismissed')) return;
-      const banner = document.createElement('div');
-      banner.className = 'cookie-banner';
-      banner.setAttribute('role','dialog');
-      banner.setAttribute('aria-live','polite');
-      banner.innerHTML = `
-        <div class="cookie-text">
-          <strong>We use cookies for analytics.</strong>
-          <div style="color:var(--muted);font-size:13px;margin-top:6px">By accepting analytics cookies you help us improve the site. Choose Accept to enable Google Analytics (optional).</div>
-        </div>
-        <div style="display:flex;flex-direction:column;gap:8px;align-items:flex-end">
-          <div style="display:flex;gap:8px">
-            <button id="cookieAccept" class="btn btn-primary">Accept</button>
-            <button id="cookieDecline" class="btn btn-ghost">Decline</button>
-          </div>
-          <button id="cookieClose" style="background:transparent;border:0;color:var(--muted);font-size:13px">Close</button>
-        </div>`;
-      document.body.appendChild(banner);
-      document.getElementById('cookieAccept').addEventListener('click',()=>{
-        localStorage.setItem('clockx_cookie_consent','accepted');
-        loadGA();
-        banner.remove();
-      });
-      document.getElementById('cookieDecline').addEventListener('click',()=>{
-        localStorage.setItem('clockx_cookie_consent','declined');
-        banner.remove();
-      });
-      document.getElementById('cookieClose').addEventListener('click',()=>{
-        sessionStorage.setItem('clockx_cookie_dismissed','1');
-        banner.remove();
-      });
+<!-- BreadcrumbList schema -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "ClockX",
+      "item": "https://clockx-app.github.io/"
     }
+  ]
+}
+</script>
 
-    // Initialize page UI
-    document.addEventListener('DOMContentLoaded',()=>{
-      // set year and last modified
-      document.getElementById('year').textContent = new Date().getFullYear();
-      const lm = document.lastModified || new Date().toISOString();
-      document.getElementById('lastModified').textContent = lm;
-      // set meta last-modified
-      const meta = document.querySelector('meta[name="last-modified"]');
-      if(meta) meta.setAttribute('content', lm);
-
-      // cookie banner - show only if no explicit consent
-      const consent = localStorage.getItem('clockx_cookie_consent');
-      if(!consent){ showCookieBanner(); }
-      else if(consent === 'accepted'){ loadGA(); }
-
-      // Accessibility: allow Enter on download anchor
-      const dl = document.getElementById('downloadTop');
-      dl.addEventListener('keydown', function(e){ if(e.key === 'Enter') handleDownload(e, DOWNLOAD_FILE, DOWNLOAD_URL); });
-    });
-  </script>
-
-  <!-- Structured data: SoftwareApplication + FAQ (minimal) -->
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    "name": "ClockX",
-    "url": "https://clockx-app.github.io/",
-    "description": "ClockX is a lightweight desktop clock for Windows with alarms, timers, world clock and custom skins.",
-    "applicationCategory": "UtilitiesApplication",
-    "operatingSystem": "Windows 10, Windows 11 (64-bit)",
-    "softwareVersion": "1.6.0",
-    "downloadUrl": "https://www.clocx.net/files/ClocX160_x64.exe",
-    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
-    "author": { "@type": "Organization", "name": "ClockX Project" },
-    "potentialAction": [{"@type":"InstallAction","target":"https://clockx-app.github.io/Install.html"}]
+<!-- WebSite schema (enables sitelinks search box) -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "ClockX",
+  "url": "https://clockx-app.github.io/",
+  "description": "Free desktop clock for Windows with alarms, timers, world clock and custom skins.",
+  "potentialAction": {
+    "@type": "SearchAction",
+    "target": "https://clockx-app.github.io/FAQ.html",
+    "query-input": "required name=search_term_string"
   }
-  </script>
-
-  <script type="application/ld+json">
-  {
-    "@context":"https://schema.org",
-    "@type":"FAQPage",
-    "mainEntity":[
-      {"@type":"Question","name":"Is ClockX safe?","acceptedAnswer":{"@type":"Answer","text":"The installer linked on this site is the official ClocX installer hosted on clocx.net. We do not modify installers. Scan with your AV if you have concerns."}},
-      {"@type":"Question","name":"Which Windows versions are supported?","acceptedAnswer":{"@type":"Answer","text":"ClockX 1.6.0 supports Windows 10 and Windows 11 (64-bit)."}},
-      {"@type":"Question","name":"How do I install ClockX?","acceptedAnswer":{"@type":"Answer","text":"Download the installer and run it. Visit the Install page for a step-by-step guide."}}
-    ]
-  }
-  </script>
+}
+</script>
 
 </body>
 </html>

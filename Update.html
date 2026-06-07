@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>How to Update ClockX to the Latest Version on Windows</title>
+  <meta name="description" content="Step-by-step guide to updating ClockX on Windows 10 and 11. ClockX has no auto-updater — download the new installer and run it over the existing installation.">
+  <link rel="canonical" href="https://clockx-app.github.io/Update.html">
+  <meta name="last-modified" content="2026-05-15">
+  <meta property="og:title" content="How to Update ClockX to the Latest Version on Windows">
+  <meta property="og:description" content="Step-by-step guide to updating ClockX on Windows 10 and 11. ClockX has no auto-updater — download the new installer and run it over the existing installation.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://clockx-app.github.io/Update.html">
+  <meta property="og:image" content="https://clockx-app.github.io/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif}</style>
+  <style>    :root{--ink:#0f0f1a;--ink-2:#3a3a52;--ink-3:#6b6b88;--surface:#f5f5f8;--border:#e4e4ec;--border-md:#c8c8d8;--indigo:#4f46e5;--indigo-d:#3730a3;--indigo-l:#eef2ff;--green:#16a34a;--green-l:#dcfce7;--amber:#d97706;--amber-l:#fffbeb;--radius-sm:8px;--radius:12px;--radius-lg:18px;--max:1080px;--mono:'DM Mono','Consolas',monospace}
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{font-family:'DM Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;font-size:16px;line-height:1.6;color:var(--ink);background:#fff;-webkit-font-smoothing:antialiased}
+    a{color:inherit;text-decoration:none}
+    .wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+    .site-nav{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.96);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
+    .nav-inner{display:flex;align-items:center;justify-content:space-between;height:58px;gap:16px}
+    .nav-logo{display:flex;align-items:center;gap:10px;flex-shrink:0}
+    .nav-logo-mark{width:34px;height:34px;background:var(--ink);border-radius:10px;display:flex;align-items:center;justify-content:center}
+    .nav-logo-mark svg{width:20px;height:20px}
+    .nav-logo-name{font-size:15px;font-weight:600;letter-spacing:-.01em}
+    .nav-logo-sub{font-size:11px;color:var(--ink-3);line-height:1}
+    .nav-links{display:flex;gap:2px}
+    .nav-links a{font-size:14px;font-weight:500;color:var(--ink-2);padding:6px 12px;border-radius:var(--radius-sm);transition:background .15s,color .15s}
+    .nav-links a:hover{background:var(--surface);color:var(--ink)}
+    .nav-cta{display:inline-flex;align-items:center;gap:7px;background:var(--ink);color:#fff!important;font-size:13px;font-weight:600;padding:8px 16px;border-radius:var(--radius-sm);transition:opacity .15s;white-space:nowrap}
+    .nav-cta:hover{opacity:.85}
+    .nav-cta svg{width:14px;height:14px;flex-shrink:0}
+    .page-hero{padding:56px 0 44px;border-bottom:1px solid var(--border)}
+    .breadcrumb{font-size:12px;color:var(--ink-3);margin-bottom:12px;display:flex;align-items:center;gap:6px}
+    .breadcrumb a{color:var(--ink-3)}
+    .breadcrumb a:hover{color:var(--indigo)}
+    .page-tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--indigo);margin-bottom:10px}
+    h1{font-size:clamp(24px,3.5vw,38px);font-weight:600;line-height:1.2;letter-spacing:-.025em;margin-bottom:14px}
+    .page-lead{font-size:16px;color:var(--ink-2);line-height:1.65;max-width:620px;margin-bottom:24px}
+    .hero-actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+    .btn-primary{display:inline-flex;align-items:center;gap:8px;background:var(--indigo);color:#fff;font-size:15px;font-weight:600;padding:12px 22px;border-radius:var(--radius);transition:background .15s,transform .1s;box-shadow:0 4px 14px rgba(79,70,229,.28)}
+    .btn-primary:hover{background:var(--indigo-d);transform:translateY(-1px)}
+    .btn-primary svg{width:16px;height:16px;flex-shrink:0}
+    .btn-ghost{display:inline-flex;align-items:center;gap:6px;border:1.5px solid var(--border-md);color:var(--ink-2);font-size:14px;font-weight:500;padding:11px 18px;border-radius:var(--radius);transition:border-color .15s,color .15s}
+    .btn-ghost:hover{border-color:var(--ink);color:var(--ink)}
+    .section{padding:52px 0;border-bottom:1px solid var(--border)}
+    .section:last-of-type{border-bottom:none}
+    .section-tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--indigo);margin-bottom:10px}
+    h2{font-size:clamp(20px,2.8vw,26px);font-weight:600;letter-spacing:-.02em;line-height:1.25;margin-bottom:12px}
+    h3{font-size:16px;font-weight:600;margin-bottom:6px}
+    .section-lead{font-size:15px;color:var(--ink-2);max-width:580px;line-height:1.65;margin-bottom:28px}
+    p{font-size:15px;color:var(--ink-2);line-height:1.65;margin-bottom:12px}
+    p:last-child{margin-bottom:0}
+    code{font-family:var(--mono);font-size:13px;background:var(--surface);border:1px solid var(--border);padding:1px 6px;border-radius:5px;color:var(--indigo-d)}
+    .card-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+    .card-grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+    .card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:22px}
+    .card h3{font-size:15px;font-weight:600;margin-bottom:6px}
+    .card p{font-size:14px;color:var(--ink-2);line-height:1.55;margin-bottom:0}
+    .card-icon{width:36px;height:36px;background:var(--indigo-l);border-radius:9px;display:flex;align-items:center;justify-content:center;margin-bottom:12px}
+    .card-icon svg{width:18px;height:18px;color:var(--indigo)}
+    .step-list{list-style:none;padding:0;display:flex;flex-direction:column;gap:0}
+    .step-item{display:flex;gap:18px;padding:20px 0;border-bottom:1px solid var(--border)}
+    .step-item:last-child{border-bottom:none}
+    .step-n{width:32px;height:32px;background:var(--indigo);color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;flex-shrink:0;margin-top:3px}
+    .step-body h3{font-size:15px;font-weight:600;margin-bottom:5px}
+    .step-body p{font-size:14px;color:var(--ink-2);margin-bottom:0}
+    .faq-list{display:flex;flex-direction:column;gap:1px;background:var(--border);border-radius:var(--radius);overflow:hidden;margin-top:24px}
+    .faq-item{background:#fff}
+    details summary{font-size:15px;font-weight:500;padding:16px 20px;cursor:pointer;display:flex;align-items:center;justify-content:space-between;list-style:none;user-select:none}
+    details summary::-webkit-details-marker{display:none}
+    details summary::after{content:'+';font-size:20px;font-weight:300;color:var(--ink-3);flex-shrink:0;transition:transform .2s}
+    details[open] summary::after{transform:rotate(45deg)}
+    .faq-answer{padding:14px 20px 18px;font-size:14px;color:var(--ink-2);line-height:1.65;border-top:1px solid var(--border)}
+    .callout{border-radius:var(--radius-sm);padding:13px 16px;font-size:14px;line-height:1.6;margin:16px 0;display:flex;gap:10px;align-items:flex-start}
+    .callout svg{width:16px;height:16px;flex-shrink:0;margin-top:2px}
+    .callout-tip{background:var(--indigo-l);color:var(--indigo-d);border:1px solid rgba(79,70,229,.18)}
+    .callout-ok{background:var(--green-l);color:#166534;border:1px solid rgba(22,163,74,.2)}
+    .callout-warn{background:var(--amber-l);color:#92400e;border:1px solid rgba(217,119,6,.2)}
+    .related-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:24px}
+    .related-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:16px;transition:border-color .15s}
+    .related-card:hover{border-color:var(--border-md)}
+    .related-card .rc-title{font-size:14px;font-weight:600;color:var(--ink);margin-bottom:3px}
+    .related-card .rc-sub{font-size:12px;color:var(--ink-3)}
+    .cta-banner{background:var(--ink);border-radius:var(--radius-lg);padding:44px 40px;display:flex;align-items:center;justify-content:space-between;gap:24px;margin:52px 0}
+    .cta-text h2{color:#fff;font-size:22px;margin-bottom:8px}
+    .cta-text p{color:rgba(255,255,255,.6);font-size:15px;max-width:400px}
+    .btn-white{display:inline-flex;align-items:center;gap:8px;background:#fff;color:var(--ink);font-size:15px;font-weight:700;padding:13px 24px;border-radius:var(--radius);white-space:nowrap;flex-shrink:0;transition:opacity .15s}
+    .btn-white:hover{opacity:.9}
+    .btn-white svg{width:16px;height:16px}
+    .site-footer{border-top:1px solid var(--border);padding:36px 0}
+    .footer-inner{display:flex;align-items:flex-start;justify-content:space-between;gap:32px;flex-wrap:wrap}
+    .footer-logo{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+    .footer-logo-mark{width:26px;height:26px;background:var(--ink);border-radius:7px;display:flex;align-items:center;justify-content:center}
+    .footer-logo-mark svg{width:14px;height:14px}
+    .footer-logo-name{font-size:14px;font-weight:600}
+    .footer-tagline{font-size:13px;color:var(--ink-3);max-width:240px}
+    .footer-links-title{font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--ink-3);margin-bottom:10px}
+    .footer-links{list-style:none;display:flex;flex-direction:column;gap:6px}
+    .footer-links a{font-size:13px;color:var(--ink-2)}
+    .footer-links a:hover{color:var(--ink);text-decoration:underline}
+    .footer-bottom{margin-top:28px;padding-top:20px;border-top:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}
+    .footer-copy,.footer-legal{font-size:12px;color:var(--ink-3)}
+    .cookie-bar{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:var(--radius);padding:14px 20px;display:flex;align-items:center;gap:16px;font-size:13px;max-width:560px;width:calc(100% - 32px);z-index:9999;box-shadow:0 8px 32px rgba(0,0,0,.2)}
+    .cookie-bar p{flex:1;color:rgba(255,255,255,.8);line-height:1.45}
+    .cookie-bar p a{color:#a5b4fc;text-decoration:underline}
+    .cookie-btns{display:flex;gap:8px;flex-shrink:0}
+    .cookie-accept{background:var(--indigo);color:#fff;font-size:13px;font-weight:600;padding:7px 14px;border-radius:8px;border:none;cursor:pointer}
+    .cookie-decline{background:transparent;color:rgba(255,255,255,.6);font-size:13px;padding:7px 10px;border-radius:8px;border:1px solid rgba(255,255,255,.15);cursor:pointer}
+    @media(max-width:900px){.card-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.related-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.cta-banner{flex-direction:column;text-align:center;padding:32px 24px}.cta-text p{max-width:100%}}
+    @media(max-width:640px){.wrap{padding:0 16px}.page-hero{padding:40px 0 32px}.section{padding:36px 0}.card-grid{grid-template-columns:1fr}.card-grid-2{grid-template-columns:1fr}.related-grid{grid-template-columns:1fr}.nav-links{display:none}h1{font-size:24px}.footer-inner{flex-direction:column;gap:24px}}
+</style>
+</head>
+<body>
+<nav class="site-nav" aria-label="Main navigation"><div class="wrap"><div class="nav-inner">
+  <a href="/" class="nav-logo"><div class="nav-logo-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#818cf8" stroke-width="1.8"/><path d="M12 7.5v5l3 1.8" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><div class="nav-logo-name">ClockX</div><div class="nav-logo-sub">Free Desktop Clock</div></div></a>
+  <div class="nav-links"><a href="/Features.html">Features</a><a href="/Install.html">Install</a><a href="/Comparison.html">Compare</a><a href="/Help.html">Help</a></div>
+  <a href="/Download.html" class="nav-cta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>Download free</a>
+</div></div></nav>
+<div class="page-hero"><div class="wrap">
+  <nav class="breadcrumb"><a href="/">Home</a> <span>&rsaquo;</span> <span>How to update</span></nav>
+  <span class="page-tag">Update guide</span>
+  <h1>How to update ClockX to the latest version</h1>
+  <p class="page-lead">ClockX does not have an automatic updater. To update, download the latest installer and run it over your existing installation. Your settings, alarms and skin choices are preserved.</p>
+  <div class="hero-actions">
+    <a href="/Download.html" class="btn-primary"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>Download ClockX free</a>
+    <a href="/Help.html" class="btn-ghost">Help center &rarr;</a>
+  </div>
+</div></div>
+
+<section class="section" aria-labelledby="how-h2"><div class="wrap">
+  <span class="section-tag">How to update</span>
+  <h2 id="how-h2">Updating ClockX step by step</h2>
+  <p class="section-lead">The process takes about a minute and preserves all your settings.</p>
+  <ul class="step-list">
+    <li class="step-item"><div class="step-n">1</div><div class="step-body"><h3>Check the current version</h3><p>Right-click the ClockX clock &rarr; <strong>About</strong>. The version number is displayed. The latest version as of this writing is <strong>1.6.0</strong>. Compare with the latest available at <a href="https://www.clocx.net/whatsnew.php" rel="noopener" style="color:var(--indigo)">clocx.net/whatsnew.php</a>.</p></div></li>
+    <li class="step-item"><div class="step-n">2</div><div class="step-body"><h3>Download the latest installer</h3><p>Go to the <a href="/Download.html" style="color:var(--indigo)">Download page</a> and get the latest <code>ClocX160_x64.exe</code> installer. Or download directly from <a href="https://www.clocx.net/download.php" rel="noopener" style="color:var(--indigo)">clocx.net/download.php</a>.</p></div></li>
+    <li class="step-item"><div class="step-n">3</div><div class="step-body"><h3>Exit ClockX</h3><p>Right-click the clock &rarr; <strong>Exit</strong>. This ensures no files are locked during the update.</p></div></li>
+    <li class="step-item"><div class="step-n">4</div><div class="step-body"><h3>Run the installer over the existing installation</h3><p>Double-click the downloaded <code>ClocX160_x64.exe</code>. When the installer asks for the installation folder, leave it as the default (<code>C:\Program Files\ClocX</code>) &mdash; this replaces the existing files in place. Your settings registry key is untouched.</p></div></li>
+    <li class="step-item"><div class="step-n">5</div><div class="step-body"><h3>ClockX starts with your previous settings</h3><p>After installation completes, ClockX launches automatically with your previous skin, position, alarms and transparency settings intact. Verify the version in About to confirm the update succeeded.</p></div></li>
+  </ul>
+  <div class="callout callout-ok" style="margin-top:4px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l7 3v5c0 5-3.8 9-7 10-3.2-1-7-5-7-10V5l7-3z"/><polyline points="9 12 11 14 15 10"/></svg><span>You do not need to uninstall the previous version first. The installer replaces program files directly while keeping user settings. If you want a completely clean install, <a href="/Uninstall.html" style="color:#166534;font-weight:600">uninstall first</a> then reinstall.</span></div>
+</div></section>
+
+<section class="section" aria-labelledby="versions-h2"><div class="wrap">
+  <span class="section-tag">Version history</span>
+  <h2 id="versions-h2">ClockX version information</h2>
+  <div style="background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden">
+    <table style="width:100%;border-collapse:collapse;font-size:14px">
+      <thead><tr style="border-bottom:1px solid var(--border)"><th style="padding:12px 16px;text-align:left;font-weight:600;color:var(--ink-3);font-size:12px;text-transform:uppercase;letter-spacing:.05em">Version</th><th style="padding:12px 16px;text-align:left;font-weight:600;color:var(--ink-3);font-size:12px;text-transform:uppercase;letter-spacing:.05em">Filename</th><th style="padding:12px 16px;text-align:left;font-weight:600;color:var(--ink-3);font-size:12px;text-transform:uppercase;letter-spacing:.05em">Notes</th></tr></thead>
+      <tbody>
+        <tr style="border-bottom:1px solid var(--border)"><td style="padding:12px 16px"><strong>1.6.0</strong> <span style="background:var(--green-l);color:var(--green);font-size:10px;font-weight:700;padding:2px 7px;border-radius:100px;margin-left:6px">Latest</span></td><td style="padding:12px 16px"><code>ClocX160_x64.exe</code></td><td style="padding:12px 16px;color:var(--ink-3)">Windows 10/11 (64-bit)</td></tr>
+        <tr style="border-bottom:1px solid var(--border)"><td style="padding:12px 16px">1.6.0 (32-bit)</td><td style="padding:12px 16px"><code>ClocX160.exe</code></td><td style="padding:12px 16px;color:var(--ink-3)">Windows XP through 11 (32-bit)</td></tr>
+        <tr><td style="padding:12px 16px;color:var(--ink-3)" colspan="3" style="padding:12px 16px;font-size:13px">Full version history: <a href="https://www.clocx.net/whatsnew.php" rel="noopener" style="color:var(--indigo)">clocx.net/whatsnew.php</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+</div></section>
+
+<section class="section" aria-labelledby="faq-h2"><div class="wrap">
+  <span class="section-tag">FAQ</span>
+  <h2 id="faq-h2">Update questions</h2>
+  <div class="faq-list">
+    <div class="faq-item"><details><summary>Will updating ClockX delete my alarms?</summary><div class="faq-answer">No. Alarms and all other settings are stored in the Windows registry at <code>HKCU\Software\ClocX</code>. The installer only updates program files &mdash; it does not touch your settings. Your alarms, skin choice, position and transparency settings will all be exactly as before after the update.</div></details></div>
+    <div class="faq-item"><details><summary>Does ClockX notify me when an update is available?</summary><div class="faq-answer">No. ClockX has no auto-updater or update notification system. To check for a new version, compare your current version (right-click &rarr; About) with the latest on <a href="https://www.clocx.net/whatsnew.php" rel="noopener" style="color:var(--indigo)">clocx.net/whatsnew.php</a>. Version 1.6.0 has been stable for several years.</div></details></div>
+    <div class="faq-item"><details><summary>What if something breaks after the update?</summary><div class="faq-answer">Run the installer again from the <a href="/Download.html" style="color:var(--indigo)">Download page</a> to repair the installation. If the issue persists, <a href="/Uninstall.html" style="color:var(--indigo)">uninstall completely</a> (including the registry key), then do a fresh install. Your alarm settings will be lost in a full clean reinstall, so note them down first.</div></details></div>
+  </div>
+</div></section>
+<div class="wrap"><div class="cta-banner">
+  <div class="cta-text"><h2>Get ClockX &mdash; free desktop clock for Windows</h2><p>21 MB, no adware, no subscription. Works on Windows 10 and 11.</p></div>
+  <a href="/Download.html" class="btn-white"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:16px;height:16px"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>Download ClockX free</a>
+</div></div>
+<div class="wrap" style="padding-bottom:52px"><p style="font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);margin-bottom:14px">Related guides</p><div class="related-grid"><a href="/Download.html" class="related-card"><div class="rc-title">Download &rarr;</div><div class="rc-sub">Get the latest installer</div></a><a href="/Install.html" class="related-card"><div class="rc-title">Install guide &rarr;</div><div class="rc-sub">Full install walkthrough</div></a><a href="/Uninstall.html" class="related-card"><div class="rc-title">Uninstall guide &rarr;</div><div class="rc-sub">Clean removal before reinstall</div></a></div></div>
+<footer class="site-footer"><div class="wrap">
+  <div class="footer-inner">
+    <div><div class="footer-logo"><div class="footer-logo-mark"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#818cf8" stroke-width="1.8"/><path d="M12 8v4l2.5 1.5" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="footer-logo-name">ClockX</span></div><p class="footer-tagline">Free desktop clock for Windows with alarms, timers, world clock and custom skins.</p></div>
+    <div><div class="footer-links-title">Main pages</div><ul class="footer-links"><li><a href="/">Home</a></li><li><a href="/Download.html">Download</a></li><li><a href="/Install.html">Install guide</a></li><li><a href="/Features.html">Features</a></li><li><a href="/Comparison.html">Comparison</a></li></ul></div>
+    <div><div class="footer-links-title">Guides</div><ul class="footer-links"><li><a href="/Alarms.html">Alarms &amp; timers</a></li><li><a href="/WorldClock.html">World clock</a></li><li><a href="/Skins.html">Skins &amp; themes</a></li><li><a href="/Hotkeys.html">Keyboard shortcuts</a></li><li><a href="/Startup.html">Run at startup</a></li></ul></div>
+    <div><div class="footer-links-title">Support</div><ul class="footer-links"><li><a href="/Help.html">Help center</a></li><li><a href="/FAQ.html">FAQ</a></li><li><a href="/Uninstall.html">Uninstall</a></li><li><a href="/Update.html">How to update</a></li><li><a href="/Privacy.html">Privacy policy</a></li></ul></div>
+  </div>
+  <div class="footer-bottom"><p class="footer-copy">&copy; <span class="yr"></span> ClockX &mdash; informational site. Not affiliated with Bohdan Rylko or clocx.net.</p><p class="footer-legal"><strong>Affiliate disclosure:</strong> Download links may be partner links. Official installer at <a href="https://www.clocx.net" rel="noopener" style="color:var(--indigo)">clocx.net</a>.</p></div>
+</div></footer>
+<div class="cookie-bar" id="cookieBar" role="dialog" style="display:none"><p>We use Google Analytics to understand traffic. <a href="/Privacy.html">Privacy policy</a></p><div class="cookie-btns"><button class="cookie-accept" id="cookieAccept">Accept</button><button class="cookie-decline" id="cookieDecline">Decline</button></div></div>
+<script>const GA_ID="G-DDBED4D1DJ";function loadGA(){if(window._gaLoaded)return;window._gaLoaded=true;window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}window.gtag=gtag;gtag("js",new Date());gtag("config",GA_ID);const s=document.createElement("script");s.async=true;s.src="https://www.googletagmanager.com/gtag/js?id="+GA_ID;document.head.appendChild(s)}document.addEventListener("DOMContentLoaded",function(){document.querySelectorAll(".yr").forEach(function(e){e.textContent=new Date().getFullYear()});const c=localStorage.getItem("cx_consent");if(!c){document.getElementById("cookieBar").style.display="flex"}else if(c==="1"){loadGA()}document.getElementById("cookieAccept").addEventListener("click",function(){localStorage.setItem("cx_consent","1");loadGA();document.getElementById("cookieBar").style.display="none"});document.getElementById("cookieDecline").addEventListener("click",function(){localStorage.setItem("cx_consent","0");document.getElementById("cookieBar").style.display="none"})});</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"HowTo","name":"How to update ClockX to the latest version","description":"Download the new ClockX installer and run it over the existing installation to update while preserving settings.","totalTime":"PT2M","step":[{"@type":"HowToStep","position":1,"name":"Check current version","text":"Right-click the clock > About to see your current version number."},{"@type":"HowToStep","position":2,"name":"Download latest installer","text":"Download ClocX160_x64.exe from the Download page."},{"@type":"HowToStep","position":3,"name":"Exit ClockX","text":"Right-click > Exit to close ClockX before updating."},{"@type":"HowToStep","position":4,"name":"Run the installer","text":"Double-click the installer. Use the same installation folder to update in-place."},{"@type":"HowToStep","position":5,"name":"Verify the update","text":"ClockX launches with your previous settings. Check About to confirm the version."}],"breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://clockx-app.github.io/"},{"@type":"ListItem","position":2,"name":"Update guide","item":"https://clockx-app.github.io/Update.html"}]}}</script>
+</body></html>

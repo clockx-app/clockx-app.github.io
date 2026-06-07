@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>ClockX Alarms Guide — Set Recurring Alarms on Windows Desktop</title>
+  <meta name="description" content="How to set, configure and manage alarms in ClockX on Windows. One-off and recurring alarms, custom sounds, alarm actions (play audio, launch app, shutdown). Step-by-step guide.">
+  <link rel="canonical" href="https://clockx-app.github.io/Alarms.html">
+  <meta name="last-modified" content="2026-05-15">
+  <meta property="og:title" content="ClockX Alarms Guide — Set Recurring Alarms on Windows Desktop">
+  <meta property="og:description" content="Step-by-step guide to setting alarms in ClockX: one-off, recurring, custom sounds and actions.">
+  <meta property="og:type" content="article"><meta property="og:url" content="https://clockx-app.github.io/Alarms.html">
+  <meta property="og:image" content="https://clockx-app.github.io/og-image.png"><meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif}</style>
+  <style>    :root{--ink:#0f0f1a;--ink-2:#3a3a52;--ink-3:#6b6b88;--surface:#f5f5f8;--border:#e4e4ec;--border-md:#c8c8d8;--indigo:#4f46e5;--indigo-d:#3730a3;--indigo-l:#eef2ff;--green:#16a34a;--green-l:#dcfce7;--amber:#d97706;--amber-l:#fffbeb;--radius-sm:8px;--radius:12px;--radius-lg:18px;--max:1080px;--mono:'DM Mono','Consolas',monospace}
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{font-family:'DM Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;font-size:16px;line-height:1.6;color:var(--ink);background:#fff;-webkit-font-smoothing:antialiased}
+    a{color:inherit;text-decoration:none}
+    .wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+    .site-nav{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.96);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
+    .nav-inner{display:flex;align-items:center;justify-content:space-between;height:58px;gap:16px}
+    .nav-logo{display:flex;align-items:center;gap:10px;flex-shrink:0}
+    .nav-logo-mark{width:34px;height:34px;background:var(--ink);border-radius:10px;display:flex;align-items:center;justify-content:center}
+    .nav-logo-mark svg{width:20px;height:20px}
+    .nav-logo-name{font-size:15px;font-weight:600;letter-spacing:-.01em}
+    .nav-logo-sub{font-size:11px;color:var(--ink-3);line-height:1}
+    .nav-links{display:flex;gap:2px}
+    .nav-links a{font-size:14px;font-weight:500;color:var(--ink-2);padding:6px 12px;border-radius:var(--radius-sm);transition:background .15s,color .15s}
+    .nav-links a:hover{background:var(--surface);color:var(--ink)}
+    .nav-cta{display:inline-flex;align-items:center;gap:7px;background:var(--ink);color:#fff!important;font-size:13px;font-weight:600;padding:8px 16px;border-radius:var(--radius-sm);transition:opacity .15s;white-space:nowrap}
+    .nav-cta:hover{opacity:.85}
+    .nav-cta svg{width:14px;height:14px;flex-shrink:0}
+    .page-hero{padding:56px 0 44px;border-bottom:1px solid var(--border)}
+    .breadcrumb{font-size:12px;color:var(--ink-3);margin-bottom:12px;display:flex;align-items:center;gap:6px}
+    .breadcrumb a{color:var(--ink-3)}
+    .breadcrumb a:hover{color:var(--indigo)}
+    .page-tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--indigo);margin-bottom:10px}
+    h1{font-size:clamp(24px,3.5vw,38px);font-weight:600;line-height:1.2;letter-spacing:-.025em;margin-bottom:14px}
+    .page-lead{font-size:16px;color:var(--ink-2);line-height:1.65;max-width:620px;margin-bottom:24px}
+    .hero-actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+    .btn-primary{display:inline-flex;align-items:center;gap:8px;background:var(--indigo);color:#fff;font-size:15px;font-weight:600;padding:12px 22px;border-radius:var(--radius);transition:background .15s,transform .1s;box-shadow:0 4px 14px rgba(79,70,229,.28)}
+    .btn-primary:hover{background:var(--indigo-d);transform:translateY(-1px)}
+    .btn-primary svg{width:16px;height:16px;flex-shrink:0}
+    .btn-ghost{display:inline-flex;align-items:center;gap:6px;border:1.5px solid var(--border-md);color:var(--ink-2);font-size:14px;font-weight:500;padding:11px 18px;border-radius:var(--radius);transition:border-color .15s,color .15s}
+    .btn-ghost:hover{border-color:var(--ink);color:var(--ink)}
+    .section{padding:52px 0;border-bottom:1px solid var(--border)}
+    .section:last-of-type{border-bottom:none}
+    .section-tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--indigo);margin-bottom:10px}
+    h2{font-size:clamp(20px,2.8vw,26px);font-weight:600;letter-spacing:-.02em;line-height:1.25;margin-bottom:12px}
+    h3{font-size:16px;font-weight:600;margin-bottom:6px}
+    .section-lead{font-size:15px;color:var(--ink-2);max-width:580px;line-height:1.65;margin-bottom:28px}
+    p{font-size:15px;color:var(--ink-2);line-height:1.65;margin-bottom:12px}
+    p:last-child{margin-bottom:0}
+    code{font-family:var(--mono);font-size:13px;background:var(--surface);border:1px solid var(--border);padding:1px 6px;border-radius:5px;color:var(--indigo-d)}
+    .card-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+    .card-grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+    .card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:22px}
+    .card h3{font-size:15px;font-weight:600;margin-bottom:6px}
+    .card p{font-size:14px;color:var(--ink-2);line-height:1.55;margin-bottom:0}
+    .card-icon{width:36px;height:36px;background:var(--indigo-l);border-radius:9px;display:flex;align-items:center;justify-content:center;margin-bottom:12px}
+    .card-icon svg{width:18px;height:18px;color:var(--indigo)}
+    .step-list{list-style:none;padding:0;display:flex;flex-direction:column;gap:0}
+    .step-item{display:flex;gap:18px;padding:20px 0;border-bottom:1px solid var(--border)}
+    .step-item:last-child{border-bottom:none}
+    .step-n{width:32px;height:32px;background:var(--indigo);color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;flex-shrink:0;margin-top:3px}
+    .step-body h3{font-size:15px;font-weight:600;margin-bottom:5px}
+    .step-body p{font-size:14px;color:var(--ink-2);margin-bottom:0}
+    .faq-list{display:flex;flex-direction:column;gap:1px;background:var(--border);border-radius:var(--radius);overflow:hidden;margin-top:24px}
+    .faq-item{background:#fff}
+    details summary{font-size:15px;font-weight:500;padding:16px 20px;cursor:pointer;display:flex;align-items:center;justify-content:space-between;list-style:none;user-select:none}
+    details summary::-webkit-details-marker{display:none}
+    details summary::after{content:'+';font-size:20px;font-weight:300;color:var(--ink-3);flex-shrink:0;transition:transform .2s}
+    details[open] summary::after{transform:rotate(45deg)}
+    .faq-answer{padding:14px 20px 18px;font-size:14px;color:var(--ink-2);line-height:1.65;border-top:1px solid var(--border)}
+    .callout{border-radius:var(--radius-sm);padding:13px 16px;font-size:14px;line-height:1.6;margin:16px 0;display:flex;gap:10px;align-items:flex-start}
+    .callout svg{width:16px;height:16px;flex-shrink:0;margin-top:2px}
+    .callout-tip{background:var(--indigo-l);color:var(--indigo-d);border:1px solid rgba(79,70,229,.18)}
+    .callout-ok{background:var(--green-l);color:#166534;border:1px solid rgba(22,163,74,.2)}
+    .callout-warn{background:var(--amber-l);color:#92400e;border:1px solid rgba(217,119,6,.2)}
+    .related-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:24px}
+    .related-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:16px;transition:border-color .15s}
+    .related-card:hover{border-color:var(--border-md)}
+    .related-card .rc-title{font-size:14px;font-weight:600;color:var(--ink);margin-bottom:3px}
+    .related-card .rc-sub{font-size:12px;color:var(--ink-3)}
+    .cta-banner{background:var(--ink);border-radius:var(--radius-lg);padding:44px 40px;display:flex;align-items:center;justify-content:space-between;gap:24px;margin:52px 0}
+    .cta-text h2{color:#fff;font-size:22px;margin-bottom:8px}
+    .cta-text p{color:rgba(255,255,255,.6);font-size:15px;max-width:400px}
+    .btn-white{display:inline-flex;align-items:center;gap:8px;background:#fff;color:var(--ink);font-size:15px;font-weight:700;padding:13px 24px;border-radius:var(--radius);white-space:nowrap;flex-shrink:0;transition:opacity .15s}
+    .btn-white:hover{opacity:.9}
+    .btn-white svg{width:16px;height:16px}
+    .site-footer{border-top:1px solid var(--border);padding:36px 0}
+    .footer-inner{display:flex;align-items:flex-start;justify-content:space-between;gap:32px;flex-wrap:wrap}
+    .footer-logo{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+    .footer-logo-mark{width:26px;height:26px;background:var(--ink);border-radius:7px;display:flex;align-items:center;justify-content:center}
+    .footer-logo-mark svg{width:14px;height:14px}
+    .footer-logo-name{font-size:14px;font-weight:600}
+    .footer-tagline{font-size:13px;color:var(--ink-3);max-width:240px}
+    .footer-links-title{font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--ink-3);margin-bottom:10px}
+    .footer-links{list-style:none;display:flex;flex-direction:column;gap:6px}
+    .footer-links a{font-size:13px;color:var(--ink-2)}
+    .footer-links a:hover{color:var(--ink);text-decoration:underline}
+    .footer-bottom{margin-top:28px;padding-top:20px;border-top:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}
+    .footer-copy,.footer-legal{font-size:12px;color:var(--ink-3)}
+    .cookie-bar{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:var(--radius);padding:14px 20px;display:flex;align-items:center;gap:16px;font-size:13px;max-width:560px;width:calc(100% - 32px);z-index:9999;box-shadow:0 8px 32px rgba(0,0,0,.2)}
+    .cookie-bar p{flex:1;color:rgba(255,255,255,.8);line-height:1.45}
+    .cookie-bar p a{color:#a5b4fc;text-decoration:underline}
+    .cookie-btns{display:flex;gap:8px;flex-shrink:0}
+    .cookie-accept{background:var(--indigo);color:#fff;font-size:13px;font-weight:600;padding:7px 14px;border-radius:8px;border:none;cursor:pointer}
+    .cookie-decline{background:transparent;color:rgba(255,255,255,.6);font-size:13px;padding:7px 10px;border-radius:8px;border:1px solid rgba(255,255,255,.15);cursor:pointer}
+    @media(max-width:900px){.card-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.related-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.cta-banner{flex-direction:column;text-align:center;padding:32px 24px}.cta-text p{max-width:100%}}
+    @media(max-width:640px){.wrap{padding:0 16px}.page-hero{padding:40px 0 32px}.section{padding:36px 0}.card-grid{grid-template-columns:1fr}.card-grid-2{grid-template-columns:1fr}.related-grid{grid-template-columns:1fr}.nav-links{display:none}h1{font-size:24px}.footer-inner{flex-direction:column;gap:24px}}</style>
+</head>
+<body>
+<nav class="site-nav" aria-label="Main navigation"><div class="wrap"><div class="nav-inner">
+  <a href="/" class="nav-logo"><div class="nav-logo-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#818cf8" stroke-width="1.8"/><path d="M12 7.5v5l3 1.8" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><div class="nav-logo-name">ClockX</div><div class="nav-logo-sub">Free Desktop Clock</div></div></a>
+  <div class="nav-links"><a href="/Features.html">Features</a><a href="/Install.html">Install</a><a href="/Comparison.html">Compare</a><a href="/Help.html">Help</a></div>
+  <a href="/Download.html" class="nav-cta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>Download free</a>
+</div></div></nav>
+
+<div class="page-hero"><div class="wrap">
+  <nav class="breadcrumb"><a href="/">Home</a> <span>›</span> <a href="/Features.html">Features</a> <span>›</span> <span>Alarms</span></nav>
+  <span class="page-tag">Guide</span>
+  <h1>ClockX alarms — set desktop alarms on Windows</h1>
+  <p class="page-lead">ClockX includes a full alarm system that lives on your desktop. Set one-off or recurring alarms with custom sounds, and configure actions like launching an app or shutting down your PC when the alarm fires.</p>
+  <div class="hero-actions">
+    <a href="/Download.html" class="btn-primary"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>Download ClockX free</a>
+    <a href="/Timers.html" class="btn-ghost">Countdown timers →</a>
+  </div>
+</div></div>
+
+<section class="section" aria-labelledby="how-h2"><div class="wrap">
+  <span class="section-tag">How to set an alarm</span>
+  <h2 id="how-h2">Setting your first alarm in ClockX</h2>
+  <p class="section-lead">All alarm controls are accessible from the right-click context menu — no settings panel to dig through.</p>
+  <ul class="step-list" role="list">
+    <li class="step-item"><div class="step-n">1</div><div class="step-body"><h3>Right-click the clock → Alarm</h3><p>Right-click anywhere on the ClockX clock face. In the context menu, hover over <strong>Alarm</strong>. A submenu appears showing existing alarms and an option to add a new one.</p></div></li>
+    <li class="step-item"><div class="step-n">2</div><div class="step-body"><h3>Click "New alarm"</h3><p>Select <strong>New alarm</strong> from the submenu. The alarm configuration dialog opens. Here you set the time, label and actions for the alarm.</p></div></li>
+    <li class="step-item"><div class="step-n">3</div><div class="step-body"><h3>Set the alarm time</h3><p>Enter the hour and minute. Choose AM or PM if using 12-hour format. For recurring alarms, check the days of the week you want the alarm to fire — or check <strong>Daily</strong> for every day.</p></div></li>
+    <li class="step-item"><div class="step-n">4</div><div class="step-body"><h3>Choose what happens when it fires</h3><p>ClockX alarms can trigger one or more actions:<br>— <strong>Show alarm window</strong>: a notification pops up on screen<br>— <strong>Play sound</strong>: select any <code>.wav</code> file as the alarm sound<br>— <strong>Execute application</strong>: launch any program or script<br>— <strong>Shutdown computer</strong>: turns off your PC at the alarm time</p></div></li>
+    <li class="step-item"><div class="step-n">5</div><div class="step-body"><h3>Click OK to save</h3><p>The alarm is saved and appears in the Alarm submenu. ClockX must be running for alarms to fire — enable <a href="/Startup.html" style="color:var(--indigo)">auto-start with Windows</a> so you never miss one.</p></div></li>
+  </ul>
+</div></section>
+
+<section class="section" aria-labelledby="types-h2"><div class="wrap">
+  <span class="section-tag">Alarm types</span>
+  <h2 id="types-h2">One-off vs recurring alarms</h2>
+  <p class="section-lead">ClockX supports both single-use alarms and repeating schedules.</p>
+  <div class="card-grid-2">
+    <div class="card"><div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><h3>One-off alarm</h3><p>Fires once at the specified time and date, then deactivates. Useful for single reminders like a meeting, a cooking timer or a medication reminder. After firing, the alarm stays in the list as inactive — you can re-enable it anytime.</p></div>
+    <div class="card"><div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 2l4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg></div><h3>Recurring alarm</h3><p>Fires on selected days of the week — choose any combination of Monday through Sunday. A daily alarm fires every day. Perfect for morning routines, work schedules, or daily medication reminders. Recurring alarms stay active until you disable or delete them.</p></div>
+  </div>
+</div></section>
+
+<section class="section" aria-labelledby="actions-h2"><div class="wrap">
+  <span class="section-tag">Alarm actions</span>
+  <h2 id="actions-h2">What ClockX can do when an alarm fires</h2>
+  <p class="section-lead">Unlike most desktop clocks, ClockX alarms can trigger real system actions — not just play a sound.</p>
+  <div class="card-grid">
+    <div class="card"><h3>🔔 Show alarm window</h3><p>A notification dialog pops up on screen with the alarm label. You must dismiss it manually — so it won't be missed even if you step away from the keyboard.</p></div>
+    <div class="card"><h3>🔊 Play sound</h3><p>Any <code>.wav</code> file on your system can be used as the alarm sound. Choose a gentle chime, a loud buzzer or a custom recording. Volume follows your Windows system volume.</p></div>
+    <div class="card"><h3>🚀 Execute application</h3><p>Launch any <code>.exe</code>, script, or file when the alarm fires. Use this to open a specific app, run a backup script or display a document at a scheduled time.</p></div>
+    <div class="card"><h3>🔴 Shutdown computer</h3><p>Automatically shut down your PC at the alarm time. Useful for scheduled shutdowns overnight or for parental controls. Combines well with the notification window so you get a warning first.</p></div>
+    <div class="card"><h3>⚡ Multiple actions</h3><p>You can enable more than one action per alarm. For example: show a window <em>and</em> play a sound, or play a sound <em>and</em> launch an application. Configure each action independently in the alarm dialog.</p></div>
+    <div class="card"><h3>🏷️ Alarm label</h3><p>Each alarm has a text label that appears in the notification window and in the alarm list. Label it clearly ("Daily standup", "Take pills at 8am") so you know what the alarm is for at a glance.</p></div>
+  </div>
+</div></section>
+
+<section class="section" aria-labelledby="tips-h2"><div class="wrap">
+  <span class="section-tag">Tips &amp; troubleshooting</span>
+  <h2 id="tips-h2">Common alarm questions</h2>
+  <div class="faq-list">
+    <div class="faq-item"><details><summary>My alarm didn't ring — what happened?</summary><div class="faq-answer">Most likely ClockX wasn't running when the alarm was scheduled to fire. ClockX must be running in the background for alarms to work. Enable <a href="/Startup.html" style="color:var(--indigo)">auto-start with Windows</a> to ensure it's always running. Also check Windows volume isn't muted and that the alarm has a sound file assigned.</div></details></div>
+    <div class="faq-item"><details><summary>How do I delete an alarm?</summary><div class="faq-answer">Right-click the clock → Alarm → click the alarm name to open its settings → click <strong>Delete</strong>. Alternatively, uncheck the <strong>Active</strong> checkbox to disable it without deleting.</div></details></div>
+    <div class="faq-item"><details><summary>Can I have multiple alarms?</summary><div class="faq-answer">Yes, ClockX supports multiple alarms simultaneously. Each alarm is listed in the Alarm submenu. You can create as many as you need with different times, days and actions.</div></details></div>
+    <div class="faq-item"><details><summary>What sound file formats does ClockX support?</summary><div class="faq-answer">ClockX supports <code>.wav</code> files for alarm sounds. If you want to use an MP3 file, convert it to WAV first using any free audio converter. Windows includes some WAV files in <code>C:\Windows\Media\</code> that work well as alarm sounds.</div></details></div>
+    <div class="faq-item"><details><summary>Can I snooze an alarm?</summary><div class="faq-answer">ClockX does not have a built-in snooze function. When the alarm window appears, you can dismiss it. For snooze-like behavior, set the alarm to recur at short intervals (e.g. 5 minutes apart) during your morning routine.</div></details></div>
+  </div>
+</div></section>
+
+<div class="wrap"><div class="cta-banner">
+  <div class="cta-text"><h2>Get desktop alarms with ClockX</h2><p>Free download, 21 MB, no adware. Works on Windows 10 and 11.</p></div>
+  <a href="/Download.html" class="btn-white"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>Download ClockX free</a>
+</div></div>
+
+<div class="wrap" style="padding-bottom:52px">
+  <p style="font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);margin-bottom:14px">Related guides</p>
+  <div class="related-grid">
+    <a href="/Timers.html" class="related-card"><div class="rc-title">Countdown timers →</div><div class="rc-sub">Quick timers from the desktop</div></a>
+    <a href="/Startup.html" class="related-card"><div class="rc-title">Run at startup →</div><div class="rc-sub">So alarms always fire</div></a>
+    <a href="/Features.html" class="related-card"><div class="rc-title">All features →</div><div class="rc-sub">Full ClockX feature list</div></a>
+  </div>
+</div>
+
+<footer class="site-footer"><div class="wrap">
+  <div class="footer-inner">
+    <div><div class="footer-logo"><div class="footer-logo-mark"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#818cf8" stroke-width="1.8"/><path d="M12 8v4l2.5 1.5" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="footer-logo-name">ClockX</span></div><p class="footer-tagline">Free desktop clock for Windows with alarms, timers, world clock and custom skins.</p></div>
+    <div><div class="footer-links-title">Main pages</div><ul class="footer-links"><li><a href="/">Home</a></li><li><a href="/Download.html">Download</a></li><li><a href="/Install.html">Install guide</a></li><li><a href="/Features.html">Features</a></li><li><a href="/Comparison.html">Comparison</a></li></ul></div>
+    <div><div class="footer-links-title">Guides</div><ul class="footer-links"><li><a href="/Alarms.html">Alarms &amp; timers</a></li><li><a href="/WorldClock.html">World clock</a></li><li><a href="/Skins.html">Skins &amp; themes</a></li><li><a href="/Hotkeys.html">Keyboard shortcuts</a></li><li><a href="/Startup.html">Run at startup</a></li></ul></div>
+    <div><div class="footer-links-title">Support</div><ul class="footer-links"><li><a href="/Help.html">Help center</a></li><li><a href="/FAQ.html">FAQ</a></li><li><a href="/Uninstall.html">Uninstall</a></li><li><a href="/Update.html">How to update</a></li><li><a href="/Privacy.html">Privacy policy</a></li></ul></div>
+  </div>
+  <div class="footer-bottom"><p class="footer-copy">© <span class="yr"></span> ClockX — informational site. Not affiliated with Bohdan Rylko or clocx.net.</p><p class="footer-legal"><strong>Affiliate disclosure:</strong> Download links may be partner links.</p></div>
+</div></footer>
+<div class="cookie-bar" id="cookieBar" role="dialog" style="display:none"><p>We use Google Analytics to understand traffic. <a href="/Privacy.html">Privacy policy</a></p><div class="cookie-btns"><button class="cookie-accept" id="cookieAccept">Accept</button><button class="cookie-decline" id="cookieDecline">Decline</button></div></div>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"HowTo","name":"How to set alarms in ClockX","description":"Step-by-step guide to setting one-off and recurring alarms in ClockX desktop clock on Windows.","step":[{"@type":"HowToStep","position":1,"name":"Right-click the clock","text":"Right-click the ClockX clock and hover over Alarm in the context menu."},{"@type":"HowToStep","position":2,"name":"Click New alarm","text":"Select New alarm to open the alarm configuration dialog."},{"@type":"HowToStep","position":3,"name":"Set the alarm time","text":"Enter the hour and minute, choose AM/PM, and optionally select recurring days."},{"@type":"HowToStep","position":4,"name":"Choose alarm actions","text":"Select actions: show window, play sound, execute application, or shutdown computer."},{"@type":"HowToStep","position":5,"name":"Click OK to save","text":"Save the alarm. ClockX must be running for alarms to fire."}],"breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://clockx-app.github.io/"},{"@type":"ListItem","position":2,"name":"Features","item":"https://clockx-app.github.io/Features.html"},{"@type":"ListItem","position":3,"name":"Alarms","item":"https://clockx-app.github.io/Alarms.html"}]}}</script>
+<script>const GA_ID="G-DDBED4D1DJ";function loadGA(){if(window._gaLoaded)return;window._gaLoaded=true;window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}window.gtag=gtag;gtag("js",new Date());gtag("config",GA_ID);const s=document.createElement("script");s.async=true;s.src="https://www.googletagmanager.com/gtag/js?id="+GA_ID;document.head.appendChild(s)}document.addEventListener("DOMContentLoaded",function(){document.querySelectorAll(".yr").forEach(function(e){e.textContent=new Date().getFullYear()});const c=localStorage.getItem("cx_consent");if(!c){document.getElementById("cookieBar").style.display="flex"}else if(c==="1"){loadGA()}document.getElementById("cookieAccept").addEventListener("click",function(){localStorage.setItem("cx_consent","1");loadGA();document.getElementById("cookieBar").style.display="none"});document.getElementById("cookieDecline").addEventListener("click",function(){localStorage.setItem("cx_consent","0");document.getElementById("cookieBar").style.display="none"})});</script>
+</body></html>

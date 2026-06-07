@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>ClockX vs Rainmeter — Which Desktop Clock Should You Use?</title>
+  <meta name="description" content="ClockX vs Rainmeter: honest comparison for Windows desktop clocks. Setup complexity, resource usage, customization, alarms and skins. Which one fits your workflow?">
+  <link rel="canonical" href="https://clockx-app.github.io/vs-Rainmeter.html">
+  <meta name="last-modified" content="2026-05-15">
+  <meta property="og:title" content="ClockX vs Rainmeter — Which Desktop Clock Should You Use?">
+  <meta property="og:description" content="ClockX vs Rainmeter: honest comparison for Windows desktop clocks. Setup complexity, resource usage, customization, alarms and skins. Which one fits your workflow?">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://clockx-app.github.io/vs-Rainmeter.html">
+  <meta property="og:image" content="https://clockx-app.github.io/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif}</style>
+  <style>    :root{--ink:#0f0f1a;--ink-2:#3a3a52;--ink-3:#6b6b88;--surface:#f5f5f8;--border:#e4e4ec;--border-md:#c8c8d8;--indigo:#4f46e5;--indigo-d:#3730a3;--indigo-l:#eef2ff;--green:#16a34a;--green-l:#dcfce7;--amber:#d97706;--amber-l:#fffbeb;--radius-sm:8px;--radius:12px;--radius-lg:18px;--max:1080px;--mono:'DM Mono','Consolas',monospace}
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{font-family:'DM Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;font-size:16px;line-height:1.6;color:var(--ink);background:#fff;-webkit-font-smoothing:antialiased}
+    a{color:inherit;text-decoration:none}
+    .wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+    .site-nav{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.96);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
+    .nav-inner{display:flex;align-items:center;justify-content:space-between;height:58px;gap:16px}
+    .nav-logo{display:flex;align-items:center;gap:10px;flex-shrink:0}
+    .nav-logo-mark{width:34px;height:34px;background:var(--ink);border-radius:10px;display:flex;align-items:center;justify-content:center}
+    .nav-logo-mark svg{width:20px;height:20px}
+    .nav-logo-name{font-size:15px;font-weight:600;letter-spacing:-.01em}
+    .nav-logo-sub{font-size:11px;color:var(--ink-3);line-height:1}
+    .nav-links{display:flex;gap:2px}
+    .nav-links a{font-size:14px;font-weight:500;color:var(--ink-2);padding:6px 12px;border-radius:var(--radius-sm);transition:background .15s,color .15s}
+    .nav-links a:hover{background:var(--surface);color:var(--ink)}
+    .nav-cta{display:inline-flex;align-items:center;gap:7px;background:var(--ink);color:#fff!important;font-size:13px;font-weight:600;padding:8px 16px;border-radius:var(--radius-sm);transition:opacity .15s;white-space:nowrap}
+    .nav-cta:hover{opacity:.85}
+    .nav-cta svg{width:14px;height:14px;flex-shrink:0}
+    .page-hero{padding:56px 0 44px;border-bottom:1px solid var(--border)}
+    .breadcrumb{font-size:12px;color:var(--ink-3);margin-bottom:12px;display:flex;align-items:center;gap:6px}
+    .breadcrumb a{color:var(--ink-3)}
+    .breadcrumb a:hover{color:var(--indigo)}
+    .page-tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--indigo);margin-bottom:10px}
+    h1{font-size:clamp(24px,3.5vw,38px);font-weight:600;line-height:1.2;letter-spacing:-.025em;margin-bottom:14px}
+    .page-lead{font-size:16px;color:var(--ink-2);line-height:1.65;max-width:620px;margin-bottom:24px}
+    .hero-actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+    .btn-primary{display:inline-flex;align-items:center;gap:8px;background:var(--indigo);color:#fff;font-size:15px;font-weight:600;padding:12px 22px;border-radius:var(--radius);transition:background .15s,transform .1s;box-shadow:0 4px 14px rgba(79,70,229,.28)}
+    .btn-primary:hover{background:var(--indigo-d);transform:translateY(-1px)}
+    .btn-primary svg{width:16px;height:16px;flex-shrink:0}
+    .btn-ghost{display:inline-flex;align-items:center;gap:6px;border:1.5px solid var(--border-md);color:var(--ink-2);font-size:14px;font-weight:500;padding:11px 18px;border-radius:var(--radius);transition:border-color .15s,color .15s}
+    .btn-ghost:hover{border-color:var(--ink);color:var(--ink)}
+    .section{padding:52px 0;border-bottom:1px solid var(--border)}
+    .section:last-of-type{border-bottom:none}
+    .section-tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--indigo);margin-bottom:10px}
+    h2{font-size:clamp(20px,2.8vw,26px);font-weight:600;letter-spacing:-.02em;line-height:1.25;margin-bottom:12px}
+    h3{font-size:16px;font-weight:600;margin-bottom:6px}
+    .section-lead{font-size:15px;color:var(--ink-2);max-width:580px;line-height:1.65;margin-bottom:28px}
+    p{font-size:15px;color:var(--ink-2);line-height:1.65;margin-bottom:12px}
+    p:last-child{margin-bottom:0}
+    code{font-family:var(--mono);font-size:13px;background:var(--surface);border:1px solid var(--border);padding:1px 6px;border-radius:5px;color:var(--indigo-d)}
+    .card-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+    .card-grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+    .card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:22px}
+    .card h3{font-size:15px;font-weight:600;margin-bottom:6px}
+    .card p{font-size:14px;color:var(--ink-2);line-height:1.55;margin-bottom:0}
+    .card-icon{width:36px;height:36px;background:var(--indigo-l);border-radius:9px;display:flex;align-items:center;justify-content:center;margin-bottom:12px}
+    .card-icon svg{width:18px;height:18px;color:var(--indigo)}
+    .step-list{list-style:none;padding:0;display:flex;flex-direction:column;gap:0}
+    .step-item{display:flex;gap:18px;padding:20px 0;border-bottom:1px solid var(--border)}
+    .step-item:last-child{border-bottom:none}
+    .step-n{width:32px;height:32px;background:var(--indigo);color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;flex-shrink:0;margin-top:3px}
+    .step-body h3{font-size:15px;font-weight:600;margin-bottom:5px}
+    .step-body p{font-size:14px;color:var(--ink-2);margin-bottom:0}
+    .faq-list{display:flex;flex-direction:column;gap:1px;background:var(--border);border-radius:var(--radius);overflow:hidden;margin-top:24px}
+    .faq-item{background:#fff}
+    details summary{font-size:15px;font-weight:500;padding:16px 20px;cursor:pointer;display:flex;align-items:center;justify-content:space-between;list-style:none;user-select:none}
+    details summary::-webkit-details-marker{display:none}
+    details summary::after{content:'+';font-size:20px;font-weight:300;color:var(--ink-3);flex-shrink:0;transition:transform .2s}
+    details[open] summary::after{transform:rotate(45deg)}
+    .faq-answer{padding:14px 20px 18px;font-size:14px;color:var(--ink-2);line-height:1.65;border-top:1px solid var(--border)}
+    .callout{border-radius:var(--radius-sm);padding:13px 16px;font-size:14px;line-height:1.6;margin:16px 0;display:flex;gap:10px;align-items:flex-start}
+    .callout svg{width:16px;height:16px;flex-shrink:0;margin-top:2px}
+    .callout-tip{background:var(--indigo-l);color:var(--indigo-d);border:1px solid rgba(79,70,229,.18)}
+    .callout-ok{background:var(--green-l);color:#166534;border:1px solid rgba(22,163,74,.2)}
+    .callout-warn{background:var(--amber-l);color:#92400e;border:1px solid rgba(217,119,6,.2)}
+    .related-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:24px}
+    .related-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:16px;transition:border-color .15s}
+    .related-card:hover{border-color:var(--border-md)}
+    .related-card .rc-title{font-size:14px;font-weight:600;color:var(--ink);margin-bottom:3px}
+    .related-card .rc-sub{font-size:12px;color:var(--ink-3)}
+    .cta-banner{background:var(--ink);border-radius:var(--radius-lg);padding:44px 40px;display:flex;align-items:center;justify-content:space-between;gap:24px;margin:52px 0}
+    .cta-text h2{color:#fff;font-size:22px;margin-bottom:8px}
+    .cta-text p{color:rgba(255,255,255,.6);font-size:15px;max-width:400px}
+    .btn-white{display:inline-flex;align-items:center;gap:8px;background:#fff;color:var(--ink);font-size:15px;font-weight:700;padding:13px 24px;border-radius:var(--radius);white-space:nowrap;flex-shrink:0;transition:opacity .15s}
+    .btn-white:hover{opacity:.9}
+    .btn-white svg{width:16px;height:16px}
+    .site-footer{border-top:1px solid var(--border);padding:36px 0}
+    .footer-inner{display:flex;align-items:flex-start;justify-content:space-between;gap:32px;flex-wrap:wrap}
+    .footer-logo{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+    .footer-logo-mark{width:26px;height:26px;background:var(--ink);border-radius:7px;display:flex;align-items:center;justify-content:center}
+    .footer-logo-mark svg{width:14px;height:14px}
+    .footer-logo-name{font-size:14px;font-weight:600}
+    .footer-tagline{font-size:13px;color:var(--ink-3);max-width:240px}
+    .footer-links-title{font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--ink-3);margin-bottom:10px}
+    .footer-links{list-style:none;display:flex;flex-direction:column;gap:6px}
+    .footer-links a{font-size:13px;color:var(--ink-2)}
+    .footer-links a:hover{color:var(--ink);text-decoration:underline}
+    .footer-bottom{margin-top:28px;padding-top:20px;border-top:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}
+    .footer-copy,.footer-legal{font-size:12px;color:var(--ink-3)}
+    .cookie-bar{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:var(--radius);padding:14px 20px;display:flex;align-items:center;gap:16px;font-size:13px;max-width:560px;width:calc(100% - 32px);z-index:9999;box-shadow:0 8px 32px rgba(0,0,0,.2)}
+    .cookie-bar p{flex:1;color:rgba(255,255,255,.8);line-height:1.45}
+    .cookie-bar p a{color:#a5b4fc;text-decoration:underline}
+    .cookie-btns{display:flex;gap:8px;flex-shrink:0}
+    .cookie-accept{background:var(--indigo);color:#fff;font-size:13px;font-weight:600;padding:7px 14px;border-radius:8px;border:none;cursor:pointer}
+    .cookie-decline{background:transparent;color:rgba(255,255,255,.6);font-size:13px;padding:7px 10px;border-radius:8px;border:1px solid rgba(255,255,255,.15);cursor:pointer}
+    @media(max-width:900px){.card-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.related-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.cta-banner{flex-direction:column;text-align:center;padding:32px 24px}.cta-text p{max-width:100%}}
+    @media(max-width:640px){.wrap{padding:0 16px}.page-hero{padding:40px 0 32px}.section{padding:36px 0}.card-grid{grid-template-columns:1fr}.card-grid-2{grid-template-columns:1fr}.related-grid{grid-template-columns:1fr}.nav-links{display:none}h1{font-size:24px}.footer-inner{flex-direction:column;gap:24px}}
+</style>
+</head>
+<body>
+<nav class="site-nav" aria-label="Main navigation"><div class="wrap"><div class="nav-inner">
+  <a href="/" class="nav-logo"><div class="nav-logo-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#818cf8" stroke-width="1.8"/><path d="M12 7.5v5l3 1.8" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><div class="nav-logo-name">ClockX</div><div class="nav-logo-sub">Free Desktop Clock</div></div></a>
+  <div class="nav-links"><a href="/Features.html">Features</a><a href="/Install.html">Install</a><a href="/Comparison.html">Compare</a><a href="/Help.html">Help</a></div>
+  <a href="/Download.html" class="nav-cta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>Download free</a>
+</div></div></nav>
+<div class="page-hero"><div class="wrap">
+  <nav class="breadcrumb"><a href="/">Home</a> <span>&rsaquo;</span> <span>ClockX vs Rainmeter</span></nav>
+  <span class="page-tag">Comparison</span>
+  <h1>ClockX vs Rainmeter &mdash; desktop clock comparison</h1>
+  <p class="page-lead">Both ClockX and Rainmeter can put a clock on your Windows desktop &mdash; but they are fundamentally different tools. ClockX is a dedicated clock app. Rainmeter is a full desktop customization framework. Here is how they compare.</p>
+  <div class="hero-actions">
+    <a href="/Download.html" class="btn-primary"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>Download ClockX free</a>
+    <a href="/Comparison.html" class="btn-ghost">All comparisons &rarr;</a>
+  </div>
+</div></div>
+
+<section class="section" aria-labelledby="overview-h2"><div class="wrap">
+  <span class="section-tag">Quick verdict</span>
+  <h2 id="overview-h2">The core difference</h2>
+  <p class="section-lead">ClockX does one thing extremely well. Rainmeter does everything &mdash; but requires significant setup to do any of it.</p>
+  <div class="card-grid-2">
+    <div class="card" style="background:var(--indigo-l);border-color:rgba(79,70,229,.2)">
+      <h3 style="color:var(--indigo-d)">ClockX &mdash; dedicated clock</h3>
+      <p style="color:var(--indigo-d);opacity:.85">Install, run, done. A fully functional desktop clock with alarms, timers, world clock and 400+ skins in under a minute. No configuration required &mdash; right-click to access everything.</p>
+    </div>
+    <div class="card">
+      <h3>Rainmeter &mdash; customization framework</h3>
+      <p>A powerful platform for building custom desktop widgets using .ini config files and custom graphics. Getting a working clock requires downloading a skin pack, editing config files and learning the Rainmeter syntax.</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="section" aria-labelledby="table-h2"><div class="wrap">
+  <span class="section-tag">Feature comparison</span>
+  <h2 id="table-h2">ClockX vs Rainmeter &mdash; side by side</h2>
+  <div style="overflow-x:auto;margin-top:24px">
+    <table style="width:100%;border-collapse:collapse;font-size:14px">
+      <thead><tr style="border-bottom:2px solid var(--border)">
+        <th style="padding:12px 16px;text-align:left;width:200px;color:var(--ink-3);font-size:12px;text-transform:uppercase;letter-spacing:.05em">Feature</th>
+        <th style="padding:12px 16px;text-align:left;background:var(--indigo-l);color:var(--indigo-d);border-radius:8px 8px 0 0">ClockX</th>
+        <th style="padding:12px 16px;text-align:left;color:var(--ink)">Rainmeter</th>
+      </tr></thead>
+      <tbody>
+        <tr style="border-bottom:1px solid var(--border)"><td style="padding:12px 16px;color:var(--ink-3);font-weight:500">Setup time</td><td style="padding:12px 16px;background:rgba(79,70,229,.03)"><span style="color:var(--green);font-weight:600">Under 1 minute</span> &mdash; install and it works</td><td style="padding:12px 16px">30&ndash;60 min to get a decent clock setup</td></tr>
+        <tr style="border-bottom:1px solid var(--border)"><td style="padding:12px 16px;color:var(--ink-3);font-weight:500">Built-in alarms</td><td style="padding:12px 16px;background:rgba(79,70,229,.03)"><span style="color:var(--green);font-weight:600">Yes</span> &mdash; full alarm system built in</td><td style="padding:12px 16px"><span style="color:#dc2626">No</span> &mdash; alarms require custom skin scripting</td></tr>
+        <tr style="border-bottom:1px solid var(--border)"><td style="padding:12px 16px;color:var(--ink-3);font-weight:500">Countdown timers</td><td style="padding:12px 16px;background:rgba(79,70,229,.03)"><span style="color:var(--green);font-weight:600">Yes</span> &mdash; right-click to start</td><td style="padding:12px 16px"><span style="color:#dc2626">No</span> &mdash; not available without scripting</td></tr>
+        <tr style="border-bottom:1px solid var(--border)"><td style="padding:12px 16px;color:var(--ink-3);font-weight:500">World clock</td><td style="padding:12px 16px;background:rgba(79,70,229,.03)"><span style="color:var(--green);font-weight:600">Built in</span> &mdash; multiple instances, any timezone</td><td style="padding:12px 16px">Possible with right skin pack and config</td></tr>
+        <tr style="border-bottom:1px solid var(--border)"><td style="padding:12px 16px;color:var(--ink-3);font-weight:500">Clock skins</td><td style="padding:12px 16px;background:rgba(79,70,229,.03)">400+ included, PNG &amp; BMP, user-editable</td><td style="padding:12px 16px">Unlimited &mdash; community creates new skins, but setup required</td></tr>
+        <tr style="border-bottom:1px solid var(--border)"><td style="padding:12px 16px;color:var(--ink-3);font-weight:500">Technical skill needed</td><td style="padding:12px 16px;background:rgba(79,70,229,.03)"><span style="color:var(--green);font-weight:600">None</span> &mdash; fully GUI-driven</td><td style="padding:12px 16px">Moderate &mdash; .ini files, variables, Lua scripting for advanced use</td></tr>
+        <tr style="border-bottom:1px solid var(--border)"><td style="padding:12px 16px;color:var(--ink-3);font-weight:500">RAM usage</td><td style="padding:12px 16px;background:rgba(79,70,229,.03)"><span style="color:var(--green);font-weight:600">~5&ndash;10 MB</span> (C++ binary)</td><td style="padding:12px 16px">~30&ndash;80 MB depending on loaded skins</td></tr>
+        <tr style="border-bottom:1px solid var(--border)"><td style="padding:12px 16px;color:var(--ink-3);font-weight:500">Beyond clocks</td><td style="padding:12px 16px;background:rgba(79,70,229,.03)">Clock-focused only</td><td style="padding:12px 16px"><span style="color:var(--green);font-weight:600">Full desktop widgets</span>: weather, system stats, music, RSS, etc.</td></tr>
+        <tr><td style="padding:12px 16px;color:var(--ink-3);font-weight:500">Price</td><td style="padding:12px 16px;background:rgba(79,70,229,.03)">Free</td><td style="padding:12px 16px">Free</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div></section>
+
+<section class="section" aria-labelledby="verdict-h2"><div class="wrap">
+  <span class="section-tag">Verdict</span>
+  <h2 id="verdict-h2">Which one should you choose?</h2>
+  <div class="card-grid-2">
+    <div class="card" style="background:var(--indigo-l);border-color:rgba(79,70,229,.2)">
+      <h3 style="color:var(--indigo-d)">Choose ClockX if&hellip;</h3>
+      <ul style="list-style:none;padding:0;display:flex;flex-direction:column;gap:7px;margin-top:8px">
+        <li style="font-size:14px;color:var(--indigo-d);display:flex;gap:8px"><span style="color:var(--green);font-weight:700;flex-shrink:0">&check;</span>You want a working desktop clock in under a minute</li>
+        <li style="font-size:14px;color:var(--indigo-d);display:flex;gap:8px"><span style="color:var(--green);font-weight:700;flex-shrink:0">&check;</span>You need alarms and timers &mdash; no scripting</li>
+        <li style="font-size:14px;color:var(--indigo-d);display:flex;gap:8px"><span style="color:var(--green);font-weight:700;flex-shrink:0">&check;</span>Minimal RAM usage matters to you</li>
+        <li style="font-size:14px;color:var(--indigo-d);display:flex;gap:8px"><span style="color:var(--green);font-weight:700;flex-shrink:0">&check;</span>You want world clock without configuration</li>
+        <li style="font-size:14px;color:var(--indigo-d);display:flex;gap:8px"><span style="color:var(--green);font-weight:700;flex-shrink:0">&check;</span>You just want a great clock, not a desktop overhaul</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Choose Rainmeter if&hellip;</h3>
+      <ul style="list-style:none;padding:0;display:flex;flex-direction:column;gap:7px;margin-top:8px">
+        <li style="font-size:14px;color:var(--ink-2);display:flex;gap:8px"><span style="color:var(--green);font-weight:700;flex-shrink:0">&check;</span>You want a complete desktop makeover &mdash; weather, CPU stats, music widgets, etc.</li>
+        <li style="font-size:14px;color:var(--ink-2);display:flex;gap:8px"><span style="color:var(--green);font-weight:700;flex-shrink:0">&check;</span>You enjoy configuring and scripting</li>
+        <li style="font-size:14px;color:var(--ink-2);display:flex;gap:8px"><span style="color:var(--green);font-weight:700;flex-shrink:0">&check;</span>You want a clock that matches a custom-designed desktop theme</li>
+        <li style="font-size:14px;color:var(--ink-2);display:flex;gap:8px"><span style="color:var(--green);font-weight:700;flex-shrink:0">&check;</span>You are comfortable spending time on setup and maintenance</li>
+      </ul>
+    </div>
+  </div>
+  <p style="margin-top:20px;font-size:14px;color:var(--ink-3)">Note: ClockX and Rainmeter are not mutually exclusive. Some users run both &mdash; Rainmeter for visual desktop customization and ClockX for reliable alarms and timers.</p>
+</div></section>
+
+<section class="section" aria-labelledby="faq-h2"><div class="wrap">
+  <span class="section-tag">FAQ</span>
+  <h2 id="faq-h2">Common questions</h2>
+  <div class="faq-list">
+    <div class="faq-item"><details><summary>Can I run ClockX and Rainmeter at the same time?</summary><div class="faq-answer">Yes. They are independent applications and do not conflict. You could use Rainmeter for system stats and visual themes while relying on ClockX for its alarm system, timers and world clock functionality.</div></details></div>
+    <div class="faq-item"><details><summary>Can Rainmeter replicate all ClockX features?</summary><div class="faq-answer">With enough scripting, Rainmeter can display a clock in any timezone. However, replicating ClockX's alarm system (including the ability to launch apps or shut down the PC at a scheduled time) requires complex Lua scripting. ClockX provides this out of the box.</div></details></div>
+    <div class="faq-item"><details><summary>Which uses less CPU and RAM?</summary><div class="faq-answer">ClockX is significantly lighter. Written in C++, it typically uses 5&ndash;10 MB RAM and minimal CPU. Rainmeter with multiple active skins can use 30&ndash;80+ MB RAM depending on what is loaded. For a simple clock, ClockX is the more efficient choice.</div></details></div>
+  </div>
+</div></section>
+<div class="wrap"><div class="cta-banner">
+  <div class="cta-text"><h2>Get ClockX &mdash; free desktop clock for Windows</h2><p>21 MB, no adware, no subscription. Works on Windows 10 and 11.</p></div>
+  <a href="/Download.html" class="btn-white"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:16px;height:16px"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>Download ClockX free</a>
+</div></div>
+<div class="wrap" style="padding-bottom:52px"><p style="font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);margin-bottom:14px">Related guides</p><div class="related-grid"><a href="/Comparison.html" class="related-card"><div class="rc-title">vs Windows Clock &rarr;</div><div class="rc-sub">Built-in clock comparison</div></a><a href="/vs-Gadgets.html" class="related-card"><div class="rc-title">vs Windows Gadgets &rarr;</div><div class="rc-sub">Gadget replacement</div></a><a href="/Features.html" class="related-card"><div class="rc-title">ClockX features &rarr;</div><div class="rc-sub">What ClockX includes</div></a></div></div>
+<footer class="site-footer"><div class="wrap">
+  <div class="footer-inner">
+    <div><div class="footer-logo"><div class="footer-logo-mark"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#818cf8" stroke-width="1.8"/><path d="M12 8v4l2.5 1.5" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="footer-logo-name">ClockX</span></div><p class="footer-tagline">Free desktop clock for Windows with alarms, timers, world clock and custom skins.</p></div>
+    <div><div class="footer-links-title">Main pages</div><ul class="footer-links"><li><a href="/">Home</a></li><li><a href="/Download.html">Download</a></li><li><a href="/Install.html">Install guide</a></li><li><a href="/Features.html">Features</a></li><li><a href="/Comparison.html">Comparison</a></li></ul></div>
+    <div><div class="footer-links-title">Guides</div><ul class="footer-links"><li><a href="/Alarms.html">Alarms &amp; timers</a></li><li><a href="/WorldClock.html">World clock</a></li><li><a href="/Skins.html">Skins &amp; themes</a></li><li><a href="/Hotkeys.html">Keyboard shortcuts</a></li><li><a href="/Startup.html">Run at startup</a></li></ul></div>
+    <div><div class="footer-links-title">Support</div><ul class="footer-links"><li><a href="/Help.html">Help center</a></li><li><a href="/FAQ.html">FAQ</a></li><li><a href="/Uninstall.html">Uninstall</a></li><li><a href="/Update.html">How to update</a></li><li><a href="/Privacy.html">Privacy policy</a></li></ul></div>
+  </div>
+  <div class="footer-bottom"><p class="footer-copy">&copy; <span class="yr"></span> ClockX &mdash; informational site. Not affiliated with Bohdan Rylko or clocx.net.</p><p class="footer-legal"><strong>Affiliate disclosure:</strong> Download links may be partner links. Official installer at <a href="https://www.clocx.net" rel="noopener" style="color:var(--indigo)">clocx.net</a>.</p></div>
+</div></footer>
+<div class="cookie-bar" id="cookieBar" role="dialog" style="display:none"><p>We use Google Analytics to understand traffic. <a href="/Privacy.html">Privacy policy</a></p><div class="cookie-btns"><button class="cookie-accept" id="cookieAccept">Accept</button><button class="cookie-decline" id="cookieDecline">Decline</button></div></div>
+<script>const GA_ID="G-DDBED4D1DJ";function loadGA(){if(window._gaLoaded)return;window._gaLoaded=true;window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}window.gtag=gtag;gtag("js",new Date());gtag("config",GA_ID);const s=document.createElement("script");s.async=true;s.src="https://www.googletagmanager.com/gtag/js?id="+GA_ID;document.head.appendChild(s)}document.addEventListener("DOMContentLoaded",function(){document.querySelectorAll(".yr").forEach(function(e){e.textContent=new Date().getFullYear()});const c=localStorage.getItem("cx_consent");if(!c){document.getElementById("cookieBar").style.display="flex"}else if(c==="1"){loadGA()}document.getElementById("cookieAccept").addEventListener("click",function(){localStorage.setItem("cx_consent","1");loadGA();document.getElementById("cookieBar").style.display="none"});document.getElementById("cookieDecline").addEventListener("click",function(){localStorage.setItem("cx_consent","0");document.getElementById("cookieBar").style.display="none"})});</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"ClockX vs Rainmeter — Desktop Clock Comparison","description":"Honest comparison of ClockX and Rainmeter for Windows desktop clocks covering setup, alarms, resource usage and customization.","url":"https://clockx-app.github.io/vs-Rainmeter.html"}</script>
+</body></html>
