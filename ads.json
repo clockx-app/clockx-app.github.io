@@ -1,0 +1,19 @@
+{
+ "on": true,
+ "site": "clockx-app.github.io",
+ "updated": "2026-12-28",
+ "units": {
+  "728x90": {
+   "key": "bcdd9236763d1a62a0d5a16158726e5c",
+   "src": "https://bauval.org/22/bcdd9236763d1a62a0d5a16158726e5c",
+   "width": 728,
+   "height": 90
+  },
+  "300x250": {
+   "key": "7ca1d57c8d35badd88be806ff91cea04",
+   "src": "https://bauval.org/22/7ca1d57c8d35badd88be806ff91cea04",
+   "width": 300,
+   "height": 250
+  }
+ }
+}
